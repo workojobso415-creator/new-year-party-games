@@ -1,16 +1,28 @@
 <!DOCTYPE html>
+<!-- ==========================================================================
+     WEBSITE LINK CONFIGURATION — EDIT YOUR LINKS IN THIS ONE PLACE ONLY
+     ========================================================================== -->
+<script>
+  const CONFIG = {
+    PAYPAL_LINK: "https://www.paypal.com/ncp/payment/FHVFKXC784F8S",
+    VIDEO_LINK: "https://youtu.be/3Zy-nI-f3bw",
+    CONTACT_EMAIL: "workojobso415@gmail.com"
+  };
+</script>
+<!-- ==================== END OF WEBSITE LINK CONFIGURATION ==================== -->
+
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>New Year's Eve Party Games 2027 — 12 Interactive Party Games & 355 Activities</title>
-  <meta name="description" content="Don't just count down to 2027 — play your way into the New Year! Discover 12 interactive digital party games and 355 family-friendly activities for an unforgettable New Year's Eve." />
+  <meta name="description" content="Don't just count down to 2027 — play your way into the New Year! Discover 12 interactive digital party games and 355 family-friendly activities delivered as one ready-to-play HTML file." />
   <meta name="keywords" content="New Year's Eve party games 2027, digital party games, family New Year games, New Year trivia, interactive party game bundle" />
   <meta property="og:title" content="New Year's Eve Party Games 2027 — 12 Interactive Games & 355 Activities" />
-  <meta property="og:description" content="12 exciting party games. 355 fun activities. One unforgettable New Year's Eve! Instant digital download for offline browser play." />
+  <meta property="og:description" content="12 exciting party games. 355 fun activities. One unforgettable New Year's Eve! Download, open, and play offline in your browser." />
   <meta property="og:type" content="website" />
 
-  <!-- Google Fonts: Cinzel & Plus Jakarta Sans / Inter for Luxury Festive Typography -->
+  <!-- Google Fonts: Cinzel & Inter for Luxury Festive Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -158,7 +170,7 @@
       z-index: 1;
     }
 
-    main, header, footer, #whatsapp-widget {
+    main, header, footer, #email-contact-widget {
       position: relative;
       z-index: 10;
     }
@@ -169,22 +181,7 @@
   <!-- Ambient Festive Fireworks & Star Canvas (Subtle, Non-Intrusive) -->
   <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
 
-  <!-- ========================================================================
-       SITE CONFIGURATION SCRIPT (EASY PLACEHOLDER SETUP)
-       Edit the 2 variables below to connect your live PayPal & WhatsApp links!
-       ======================================================================== -->
-  <script>
-    const SITE_CONFIG = {
-      // 1. Replace with your real PayPal checkout / payment link:
-      paypalPaymentUrl: "[INSERT PAYPAL PAYMENT LINK HERE]",
 
-      // 2. Replace with your WhatsApp number including country code (e.g., "15551234567" without + or spaces):
-      whatsappNumber: "[INSERT WHATSAPP NUMBER WITH COUNTRY CODE HERE]",
-
-      // Pre-filled WhatsApp message:
-      whatsappMessage: "Hello! I'm interested in the New Year's Eve Party Games 2027 bundle. I have a question."
-    };
-  </script>
 
   <!-- ========================================================================
        STICKY TOP NAVIGATION BAR
@@ -194,7 +191,7 @@
       <!-- Brand Logo -->
       <a href="#top" class="flex items-center gap-3 group">
         <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-royal text-gold shadow-inner transition group-hover:border-gold">
-          <!-- Minimal Clock / Sparkle SVG Icon -->
+          <!-- Minimal Clock SVG Icon -->
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="13" r="8"></circle>
             <path d="M12 9v4l2.5 1.5"></path>
@@ -207,7 +204,7 @@
             NYE PARTY GAMES <span class="text-gold">2027</span>
           </span>
           <span class="block text-[11px] font-medium tracking-wide text-silver">
-            Digital Celebration Edition
+            Family-Friendly Celebration Edition
           </span>
         </div>
       </a>
@@ -216,13 +213,14 @@
       <nav aria-label="Primary Navigation" class="hidden items-center gap-7 text-sm font-medium text-silver md:flex">
         <a href="#games" class="transition hover:text-gold">12 Games</a>
         <a href="#benefits" class="transition hover:text-gold">Features</a>
+        <a href="#video-walkthrough" class="transition hover:text-gold">Video Walkthrough</a>
         <a href="#how-it-works" class="transition hover:text-gold">How It Works</a>
         <a href="#faq" class="transition hover:text-gold">FAQ</a>
       </nav>
 
       <!-- Header CTA + Mobile Menu Toggle -->
       <div class="flex items-center gap-3">
-        <a href="#buy-now" data-paypal-link class="gold-cta-btn rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider shadow-gold sm:px-5 sm:text-sm">
+        <a href="https://www.paypal.com/ncp/payment/FHVFKXC784F8S" target="_blank" rel="noopener noreferrer" data-paypal-link class="gold-cta-btn rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider shadow-gold sm:px-5 sm:text-sm">
           Get Bundle
         </a>
         <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="inline-flex items-center justify-center rounded-xl border border-gold/30 bg-royal/70 p-2.5 text-gold transition hover:border-gold md:hidden">
@@ -238,7 +236,7 @@
       <nav class="flex flex-col space-y-2.5 text-sm font-medium text-silver">
         <a href="#games" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-royal/60 hover:text-gold">12 Party Games</a>
         <a href="#benefits" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-royal/60 hover:text-gold">Why You'll Love It</a>
-        <a href="#preview" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-royal/60 hover:text-gold">Game Screenshots</a>
+        <a href="#video-walkthrough" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-royal/60 hover:text-gold">See The Game In Action</a>
         <a href="#how-it-works" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-royal/60 hover:text-gold">How It Works</a>
         <a href="#faq" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-royal/60 hover:text-gold">Frequently Asked Questions</a>
       </nav>
@@ -269,12 +267,18 @@
             DON'T JUST COUNT DOWN TO <span class="gold-gradient-text">2027</span> — PLAY YOUR WAY INTO THE NEW YEAR!
           </h1>
           <p class="mx-auto mt-6 max-w-2xl text-lg font-medium leading-relaxed text-silver sm:text-xl lg:text-2xl">
-            12 exciting party games. 355 fun activities. One unforgettable New Year's Eve!
+            12 Exciting Party Games. 355 Fun Activities. One Unforgettable New Year's Eve!
           </p>
 
+          <!-- Prominent Delivery Promise Banner -->
+          <div class="mt-5 inline-flex items-center gap-2.5 rounded-xl border border-gold/45 bg-royal/80 px-5 py-2 text-xs font-extrabold uppercase tracking-widest text-goldLight shadow-sm sm:text-sm">
+            <span>⚡</span>
+            <span>DOWNLOAD. OPEN. PLAY. THAT'S IT!</span>
+          </div>
+
           <!-- Primary Hero CTA Button -->
-          <div id="buy-now" class="mt-9 flex flex-col items-center justify-center">
-            <a href="#" data-paypal-link class="gold-cta-btn pulse-gold inline-flex w-full max-w-md items-center justify-center gap-3 rounded-2xl px-8 py-4 text-center text-base font-extrabold uppercase tracking-wider shadow-goldLg sm:w-auto sm:px-10 sm:py-5 sm:text-lg">
+          <div id="buy-now" class="mt-8 flex flex-col items-center justify-center">
+            <a href="https://www.paypal.com/ncp/payment/FHVFKXC784F8S" target="_blank" rel="noopener noreferrer" data-paypal-link class="gold-cta-btn pulse-gold inline-flex w-full max-w-md items-center justify-center gap-3 rounded-2xl px-8 py-4 text-center text-base font-extrabold uppercase tracking-wider shadow-goldLg sm:w-auto sm:px-10 sm:py-5 sm:text-lg">
               <span>GET YOUR PARTY GAME BUNDLE</span>
               <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -289,25 +293,24 @@
           </div>
         </div>
 
-        <!-- Hero Showcase Grid: Large Product Visual + Prominent Promotional Video -->
-        <div class="mt-14 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-          <!-- Left Column (5 cols): Large Attractive Product Visual Showcase -->
-          <div class="flex flex-col justify-between rounded-3xl border border-gold/35 bg-gradient-to-b from-royal/90 to-midnight/95 p-6 shadow-card sm:p-8 lg:col-span-5">
+        <!-- Hero Showcase: Centered Product Visual Card -->
+        <div class="mx-auto mt-14 max-w-2xl">
+          <div class="flex flex-col justify-between rounded-3xl border border-gold/35 bg-gradient-to-b from-royal/90 to-midnight/95 p-6 shadow-card sm:p-8">
             <div>
               <div class="flex items-center justify-between border-b border-gold/20 pb-4">
                 <span class="rounded-lg bg-gold/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold">
-                  All-In-One Digital Box
+                  Single HTML File
                 </span>
-                <span class="text-xs font-semibold text-silver">Offline Ready • No App Needed</span>
+                <span class="text-xs font-semibold text-silver">Offline Ready • No Install</span>
               </div>
 
-              <!-- Product Visual Box Graphic (Replaceable with custom product cover image if desired) -->
-              <div class="relative mt-6 overflow-hidden rounded-2xl border border-gold/40 bg-midnight p-6 text-center shadow-inner">
+              <!-- Product Visual Box Graphic (Replaceable with custom product image if desired) -->
+              <div class="relative mt-6 overflow-hidden rounded-2xl border border-gold/40 bg-midnight p-6 text-center shadow-inner sm:p-8">
                 <!-- ============================================================
-                     PRODUCT COVER VISUAL PLACEHOLDER
-                     If you have a custom 3D box mockup image, replace the inner
-                     div below with:
-                     <img src="assets/images/product-cover.png" alt="New Year's Eve Party Games 2027 Bundle" class="w-full h-auto rounded-xl" />
+                     PRODUCT IMAGE PLACEHOLDER
+                     If you have a custom product cover graphic, replace the inner
+                     markup below with:
+                     <img src="assets/images/product-cover.png" alt="New Year's Eve Party Games 2027" class="w-full h-auto rounded-xl" />
                      ============================================================ -->
                 <div class="animate-float mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-gold/50 bg-royal/90 text-gold shadow-gold">
                   <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -317,13 +320,13 @@
                   </svg>
                 </div>
                 <p class="mt-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-gold">
-                  Celebration Party Edition
+                  Family-Friendly Celebration Edition
                 </p>
                 <h2 class="mt-1 font-display text-2xl font-extrabold text-white sm:text-3xl">
                   NEW YEAR'S EVE PARTY GAMES <span class="text-gold">2027</span>
                 </h2>
                 <p class="mt-2 text-xs text-silver sm:text-sm">
-                  Interactive Browser Game Hub • 2 to 12+ Players or Teams
+                  Interactive Browser Game Hub • 2 to 12 Players or Teams
                 </p>
 
                 <!-- Key Bundle Metrics Pills -->
@@ -337,8 +340,8 @@
                     <span class="block text-[11px] font-medium text-silver">Activities</span>
                   </div>
                   <div class="rounded-xl border border-gold/25 bg-royal/60 p-2.5">
-                    <span class="block font-display text-xl font-extrabold text-gold">ZIP</span>
-                    <span class="block text-[11px] font-medium text-silver">Instant File</span>
+                    <span class="block font-display text-xl font-extrabold text-gold">1 File</span>
+                    <span class="block text-[11px] font-medium text-silver">HTML Game</span>
                   </div>
                 </div>
               </div>
@@ -352,64 +355,18 @@
               </li>
               <li class="flex items-center gap-2.5">
                 <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold/20 text-xs text-gold">✓</span>
-                <span>Fireworks &amp; festive celebration animations</span>
+                <span>Fireworks, glowing stars &amp; celebration animations</span>
               </li>
               <li class="flex items-center gap-2.5">
                 <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold/20 text-xs text-gold">✓</span>
-                <span>Clear on-screen instructions for every game</span>
+                <span>Fullscreen mode &amp; clear instructions for every game</span>
               </li>
             </ul>
-          </div>
 
-          <!-- Right Column (7 cols): Prominent Promotional Video Area -->
-          <div class="flex flex-col justify-between rounded-3xl border border-gold/35 bg-gradient-to-b from-royal/80 to-midnight/95 p-6 shadow-card sm:p-8 lg:col-span-7">
-            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="inline-block h-2.5 w-2.5 rounded-full bg-gold"></span>
-                <h2 class="font-display text-base font-bold uppercase tracking-wider text-white sm:text-lg">
-                  Watch the Game Bundle in Action
-                </h2>
-              </div>
-              <span class="rounded-full border border-gold/30 bg-midnight/80 px-3 py-1 text-xs font-medium text-gold">
-                Official Gameplay Preview
-              </span>
-            </div>
-
-            <!-- ==================================================================
-                 PROMOTIONAL VIDEO PLACEHOLDER
-                 How to insert your video:
-                 OPTION A (Self-hosted MP4 video):
-                 Replace the placeholder block below with:
-                 <video controls preload="metadata" poster="assets/images/video-poster.jpg" class="h-full w-full rounded-2xl object-cover">
-                   <source src="assets/video/promo-2027.mp4" type="video/mp4" />
-                   Your browser does not support the video tag.
-                 </video>
-
-                 OPTION B (YouTube / Vimeo Embed):
-                 Replace the placeholder block below with a responsive iframe inside
-                 the aspect-video container.
-                 ================================================================== -->
-            <div id="promo-video-wrapper" class="relative aspect-video w-full overflow-hidden rounded-2xl border-2 border-dashed border-gold/50 bg-midnight/90 shadow-inner">
-              <!-- Placeholder Visual UI (Displayed until you insert your <video> or <iframe>) -->
-              <div class="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 border-gold bg-royal/90 text-gold shadow-gold sm:h-20 sm:w-20">
-                  <svg class="ml-1 h-8 w-8 sm:h-10 sm:w-10" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-                <p class="font-mono text-xs font-bold tracking-wider text-gold sm:text-sm">
-                  [INSERT PROMOTIONAL VIDEO HERE]
-                </p>
-                <p class="mt-2 max-w-md text-xs leading-relaxed text-silver sm:text-sm">
-                  16:9 Responsive Video Container — Supports HTML5 <code class="text-gold">&lt;video controls&gt;</code> or YouTube/Vimeo embed with full mobile &amp; desktop playback controls.
-                </p>
-              </div>
-            </div>
-
-            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-silver sm:text-sm">
-              <span>🎬 See the interactive menu, timers, and celebration effects</span>
-              <a href="#preview" class="font-semibold text-gold underline-offset-4 hover:underline">
-                View Screenshot Gallery →
+            <div class="mt-6 border-t border-gold/20 pt-4 text-center">
+              <a href="#video-walkthrough" class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold underline-offset-4 hover:underline sm:text-sm">
+                <span>🎬 Watch the 4-Minute Walkthrough Video Below</span>
+                <span>→</span>
               </a>
             </div>
           </div>
@@ -418,13 +375,13 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 2 — THE PROBLEM AND THE SOLUTION
+         SECTION 2 — THE EXPERIENCE
          ====================================================================== -->
     <section class="border-y border-gold/15 bg-royal/30 py-20 sm:py-24">
       <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div class="rounded-3xl border border-gold/30 bg-gradient-to-br from-royal/80 via-midnight to-midnight p-8 text-center shadow-card sm:p-12 lg:p-16">
           <span class="inline-block rounded-full border border-gold/35 bg-gold/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-gold">
-            Turn Waiting Into Celebrating
+            The Experience
           </span>
           <h2 class="mt-5 font-display text-2xl font-extrabold leading-snug text-white sm:text-4xl lg:text-[42px]">
             MAKE YOUR NEW YEAR'S EVE MORE THAN JUST A COUNTDOWN!
@@ -432,28 +389,28 @@
 
           <div class="mx-auto mt-6 max-w-3xl space-y-5 text-base leading-relaxed text-silver sm:text-lg">
             <p>
-              We've all been to New Year's Eve gatherings where guests sit around scrolling on their phones, repeating the same small talk, and simply waiting for the clock to strike midnight.
+              Instead of guests sitting around checking the clock or staring at separate phones, bring everyone into the heart of the celebration.
             </p>
             <p class="font-medium text-white">
-              <span class="text-gold">New Year's Eve Party Games 2027</span> transforms your living room into an unforgettable party stage. With <strong class="text-gold">12 interactive games</strong> and <strong class="text-gold">355 ready-to-play activities</strong>, everyone—from kids and parents to longtime friends—gets involved in nonstop laughter, friendly competition, and memorable moments leading right up to 2027.
+              <span class="text-gold">New Year's Eve Party Games 2027</span> turns your gathering into an interactive party full of shared laughter, friendly competition, and memorable moments—helping families and friends connect, cheer each other on, and welcome 2027 together.
             </p>
           </div>
 
           <div class="mt-9 grid grid-cols-1 gap-4 text-left sm:grid-cols-3">
             <div class="rounded-2xl border border-gold/20 bg-midnight/75 p-5">
-              <div class="text-2xl">🥂</div>
-              <h3 class="mt-2 font-bold text-white">Zero Awkward Lulls</h3>
-              <p class="mt-1 text-sm text-silver">Jump straight into quick rounds that break the ice and energize the whole room.</p>
+              <div class="text-2xl">🎉</div>
+              <h3 class="mt-2 font-bold text-white">Shared Laughter</h3>
+              <p class="mt-1 text-sm text-silver">Lively prompts and playful challenges get the whole room smiling from the very first round.</p>
             </div>
             <div class="rounded-2xl border border-gold/20 bg-midnight/75 p-5">
               <div class="text-2xl">👨‍👩‍👧‍👦</div>
-              <h3 class="mt-2 font-bold text-white">Everyone Joins In</h3>
-              <p class="mt-1 text-sm text-silver">Designed for multi-generational family fun and lively groups of friends.</p>
+              <h3 class="mt-2 font-bold text-white">Families &amp; Friends Together</h3>
+              <p class="mt-1 text-sm text-silver">Wholesome, family-friendly fun designed so kids, parents, and friends can all join in.</p>
             </div>
             <div class="rounded-2xl border border-gold/20 bg-midnight/75 p-5">
               <div class="text-2xl">🎆</div>
-              <h3 class="mt-2 font-bold text-white">Built-In Party Atmosphere</h3>
-              <p class="mt-1 text-sm text-silver">Festive music, sound effects, timers, and fireworks make every round feel special.</p>
+              <h3 class="mt-2 font-bold text-white">Festive Celebration</h3>
+              <p class="mt-1 text-sm text-silver">Built-in timers, background music, and fireworks keep excitement building all night.</p>
             </div>
           </div>
         </div>
@@ -474,13 +431,13 @@
             DISCOVER THE <span class="gold-gradient-text">12 PARTY GAMES</span>
           </h2>
           <p class="mt-4 text-base text-silver sm:text-lg">
-            One unified digital bundle packed with variety—switch effortlessly between trivia, acting, word puzzles, predictions, and party-wide votes.
+            Every game is built right into your single HTML file—switch effortlessly between trivia, acting, word puzzles, predictions, and whole-room votes.
           </p>
         </div>
 
-        <!-- 12 Game Cards Grid (Rendered cleanly via semantic HTML for SEO & instant load) -->
+        <!-- 12 Game Cards Grid -->
         <div class="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          <!-- Game 1 -->
+          <!-- Game 1: New Year Trivia -->
           <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
             <div>
               <div class="flex items-center justify-between">
@@ -489,7 +446,7 @@
               </div>
               <h3 class="mt-5 font-display text-xl font-bold text-white">New Year Trivia</h3>
               <p class="mt-2 text-sm leading-relaxed text-silver">
-                Test your knowledge of global New Year traditions, historic celebrations, and midnight fun facts in fast-paced multiple-choice rounds.
+                Test your knowledge of global New Year traditions, historic celebrations, and midnight fun facts in exciting four-choice rounds.
               </p>
             </div>
             <div class="mt-5 border-t border-gold/15 pt-3 text-xs font-semibold text-gold">
@@ -497,7 +454,7 @@
             </div>
           </article>
 
-          <!-- Game 2 -->
+          <!-- Game 2: Would You Rather -->
           <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
             <div>
               <div class="flex items-center justify-between">
@@ -506,15 +463,15 @@
               </div>
               <h3 class="mt-5 font-display text-xl font-bold text-white">Would You Rather</h3>
               <p class="mt-2 text-sm leading-relaxed text-silver">
-                Spark hilarious debates with imaginative New Year dilemmas! Pick a side and defend your choice to win the room over.
+                Spark hilarious debates with imaginative dilemmas! Choose a side and share your funniest explanation to win points.
               </p>
             </div>
             <div class="mt-5 border-t border-gold/15 pt-3 text-xs font-semibold text-gold">
-              Group Debate • Instant Conversation Starter
+              Lively Debate • Instant Icebreaker
             </div>
           </article>
 
-          <!-- Game 3 -->
+          <!-- Game 3: Charades -->
           <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
             <div>
               <div class="flex items-center justify-between">
@@ -523,7 +480,7 @@
               </div>
               <h3 class="mt-5 font-display text-xl font-bold text-white">Charades</h3>
               <p class="mt-2 text-sm leading-relaxed text-silver">
-                No talking allowed! Act out festive scenes, winter traditions, and celebration moments while your team races the countdown timer.
+                Act out festive prompts silently without speaking a word while your teammates race the countdown timer to guess right!
               </p>
             </div>
             <div class="mt-5 border-t border-gold/15 pt-3 text-xs font-semibold text-gold">
@@ -531,7 +488,7 @@
             </div>
           </article>
 
-          <!-- Game 4 -->
+          <!-- Game 4: Quick Challenges -->
           <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
             <div>
               <div class="flex items-center justify-between">
@@ -540,7 +497,7 @@
               </div>
               <h3 class="mt-5 font-display text-xl font-bold text-white">Quick Challenges</h3>
               <p class="mt-2 text-sm leading-relaxed text-silver">
-                Beat the clock in high-energy rapid-fire verbal and creative mini-challenges that keep everyone on the edge of their seats.
+                Beat the clock in rapid-fire verbal and creative mini-challenges that keep everyone energized and cheering.
               </p>
             </div>
             <div class="mt-5 border-t border-gold/15 pt-3 text-xs font-semibold text-gold">
@@ -548,7 +505,7 @@
             </div>
           </article>
 
-          <!-- Game 5 -->
+          <!-- Game 5: Emoji Quiz -->
           <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
             <div>
               <div class="flex items-center justify-between">
@@ -557,7 +514,7 @@
               </div>
               <h3 class="mt-5 font-display text-xl font-bold text-white">Emoji Quiz</h3>
               <p class="mt-2 text-sm leading-relaxed text-silver">
-                Decode clever emoji combinations representing blockbuster movies, famous phrases, objects, and New Year celebrations.
+                Decode clever emoji sequences into famous movies, phrases, objects, and celebrations—with optional hints when needed.
               </p>
             </div>
             <div class="mt-5 border-t border-gold/15 pt-3 text-xs font-semibold text-gold">
@@ -565,7 +522,7 @@
             </div>
           </article>
 
-          <!-- Game 6 -->
+          <!-- Game 6: Guess Who -->
           <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
             <div>
               <div class="flex items-center justify-between">
@@ -574,15 +531,15 @@
               </div>
               <h3 class="mt-5 font-display text-xl font-bold text-white">Guess Who</h3>
               <p class="mt-2 text-sm leading-relaxed text-silver">
-                Listen carefully as clues are revealed one by one and be the first to identify the famous historical figure or beloved character.
+                Listen closely as clues are revealed step by step and be the first to identify the famous character or historical figure.
               </p>
             </div>
             <div class="mt-5 border-t border-gold/15 pt-3 text-xs font-semibold text-gold">
-              Clue Deduction • Great for All Ages
+              Clue Deduction • Fun For All Ages
             </div>
           </article>
 
-          <!-- Game 7 -->
+          <!-- Game 7: Word Scramble -->
           <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
             <div>
               <div class="flex items-center justify-between">
@@ -591,7 +548,7 @@
               </div>
               <h3 class="mt-5 font-display text-xl font-bold text-white">Word Scramble</h3>
               <p class="mt-2 text-sm leading-relaxed text-silver">
-                Unscramble jumbled celebration words before time runs out! Type your guess directly or shout it out together as a group.
+                Rearrange jumbled celebration letters to uncover the hidden festive word before time runs out!
               </p>
             </div>
             <div class="mt-5 border-t border-gold/15 pt-3 text-xs font-semibold text-gold">
@@ -599,7 +556,7 @@
             </div>
           </article>
 
-          <!-- Game 8 -->
+          <!-- Game 8: Family Feud -->
           <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
             <div>
               <div class="flex items-center justify-between">
@@ -608,7 +565,7 @@
               </div>
               <h3 class="mt-5 font-display text-xl font-bold text-white">Family Feud</h3>
               <p class="mt-2 text-sm leading-relaxed text-silver">
-                Guess the most popular party-survey answers! Tap each hidden board slot to reveal points and claim victory for your team.
+                Guess the top party-survey answers! Tap each hidden board slot to reveal points and lead your team to victory.
               </p>
             </div>
             <div class="mt-5 border-t border-gold/15 pt-3 text-xs font-semibold text-gold">
@@ -616,7 +573,7 @@
             </div>
           </article>
 
-          <!-- Game 9 -->
+          <!-- Game 9: 2027 Predictions -->
           <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
             <div>
               <div class="flex items-center justify-between">
@@ -625,15 +582,15 @@
               </div>
               <h3 class="mt-5 font-display text-xl font-bold text-white">2027 Predictions</h3>
               <p class="mt-2 text-sm leading-relaxed text-silver">
-                Look ahead to the new year! Share your boldest, funniest, and most creative predictions for what 2027 has in store.
+                Look ahead into the new year! Share your funniest, boldest, and most creative predictions for what 2027 will bring.
               </p>
             </div>
             <div class="mt-5 border-t border-gold/15 pt-3 text-xs font-semibold text-gold">
-              Future Vision • Hilarious Party Keepsake
+              Future Vision • Memorable Party Moments
             </div>
           </article>
 
-          <!-- Game 10 -->
+          <!-- Game 10: Year in Review -->
           <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
             <div>
               <div class="flex items-center justify-between">
@@ -642,7 +599,7 @@
               </div>
               <h3 class="mt-5 font-display text-xl font-bold text-white">Year in Review</h3>
               <p class="mt-2 text-sm leading-relaxed text-silver">
-                Celebrate favorite memories, proudest moments, and unforgettable stories from the past year with heartfelt and funny prompts.
+                Reflect on favorite memories, proudest achievements, and gratitude from the past year with heartwarming prompts.
               </p>
             </div>
             <div class="mt-5 border-t border-gold/15 pt-3 text-xs font-semibold text-gold">
@@ -650,7 +607,7 @@
             </div>
           </article>
 
-          <!-- Game 11 -->
+          <!-- Game 11: Finish the Sentence -->
           <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
             <div>
               <div class="flex items-center justify-between">
@@ -659,7 +616,7 @@
               </div>
               <h3 class="mt-5 font-display text-xl font-bold text-white">Finish the Sentence</h3>
               <p class="mt-2 text-sm leading-relaxed text-silver">
-                Complete festive New Year prompts with the wittiest, silliest, or most creative ending you can imagine on the spot.
+                Complete festive New Year prompts with the wittiest, silliest, or most imaginative ending you can invent on the spot.
               </p>
             </div>
             <div class="mt-5 border-t border-gold/15 pt-3 text-xs font-semibold text-gold">
@@ -667,7 +624,7 @@
             </div>
           </article>
 
-          <!-- Game 12 -->
+          <!-- Game 12: Most Likely To -->
           <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
             <div>
               <div class="flex items-center justify-between">
@@ -676,18 +633,18 @@
               </div>
               <h3 class="mt-5 font-display text-xl font-bold text-white">Most Likely To</h3>
               <p class="mt-2 text-sm leading-relaxed text-silver">
-                On the count of three, everyone points to the guest who best fits the prompt! Whoever gets the most votes wins the round.
+                Everyone points to the player who best fits the prompt! Whoever receives the most votes wins the round.
               </p>
             </div>
             <div class="mt-5 border-t border-gold/15 pt-3 text-xs font-semibold text-gold">
-              Whole-Room Vote • Party Favorite
+              Whole-Room Vote • Crowd Favorite
             </div>
           </article>
         </div>
 
         <!-- Mid-page CTA -->
         <div class="mt-14 text-center">
-          <a href="#" data-paypal-link class="gold-cta-btn inline-flex items-center justify-center gap-2.5 rounded-2xl px-8 py-4 text-sm font-extrabold uppercase tracking-wider shadow-gold sm:text-base">
+          <a href="https://www.paypal.com/ncp/payment/FHVFKXC784F8S" target="_blank" rel="noopener noreferrer" data-paypal-link class="gold-cta-btn inline-flex items-center justify-center gap-2.5 rounded-2xl px-8 py-4 text-sm font-extrabold uppercase tracking-wider shadow-gold sm:text-base">
             <span>GET ALL 12 GAMES &amp; 355 ACTIVITIES</span>
             <span>→</span>
           </a>
@@ -702,134 +659,197 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-3xl text-center">
           <span class="inline-block rounded-full border border-gold/35 bg-midnight/80 px-4 py-1 text-xs font-bold uppercase tracking-widest text-gold">
-            Designed For Effortless Hosting
+            Download. Open. Play. That's It!
           </span>
           <h2 class="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
             WHY YOU'LL <span class="gold-gradient-text">LOVE IT</span>
           </h2>
           <p class="mt-4 text-base text-silver sm:text-lg">
-            Everything you need to host an engaging, polished New Year's Eve game night—built right into one interactive experience.
+            Everything you need for an unforgettable New Year's Eve celebration—built into a single, ready-to-play HTML file.
           </p>
         </div>
 
-        <!-- 9 Benefit Cards -->
+        <!-- 11 Benefit Cards matching every required bullet -->
         <div class="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <!-- Benefit 1 -->
           <div class="flex items-start gap-4 rounded-2xl border border-gold/25 bg-midnight/85 p-6 shadow-md">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-royal text-gold border border-gold/30">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-royal text-gold">
               <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
               </svg>
             </div>
             <div>
-              <h3 class="font-bold text-white">12 Games in One Digital Bundle</h3>
-              <p class="mt-1 text-sm text-silver">A complete variety of party favorites ready in a single streamlined hub.</p>
+              <h3 class="font-bold text-white">12 Games in One Digital Product</h3>
+              <p class="mt-1 text-sm text-silver">A complete collection of party favorites unified in one sleek game hub.</p>
             </div>
           </div>
 
           <!-- Benefit 2 -->
           <div class="flex items-start gap-4 rounded-2xl border border-gold/25 bg-midnight/85 p-6 shadow-md">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-royal text-gold border border-gold/30">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-royal text-gold">
               <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
               </svg>
             </div>
             <div>
               <h3 class="font-bold text-white">355 Activities to Enjoy</h3>
-              <p class="mt-1 text-sm text-silver">Hours of fresh questions, prompts, puzzles, and challenges all evening long.</p>
+              <p class="mt-1 text-sm text-silver">Packed with hundreds of questions, prompts, puzzles, and challenges.</p>
             </div>
           </div>
 
           <!-- Benefit 3 -->
           <div class="flex items-start gap-4 rounded-2xl border border-gold/25 bg-midnight/85 p-6 shadow-md">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-royal text-gold border border-gold/30">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-royal text-gold">
               <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
             </div>
             <div>
-              <h3 class="font-bold text-white">Perfect for Families &amp; Friends</h3>
-              <p class="mt-1 text-sm text-silver">Wholesome, inclusive fun tailored for parents, kids, teens, and adult guests.</p>
+              <h3 class="font-bold text-white">Perfect for Families and Friends</h3>
+              <p class="mt-1 text-sm text-silver">Clean, family-friendly fun designed for kids, parents, and friends alike.</p>
             </div>
           </div>
 
           <!-- Benefit 4 -->
           <div class="flex items-start gap-4 rounded-2xl border border-gold/25 bg-midnight/85 p-6 shadow-md">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-royal text-gold border border-gold/30">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-royal text-gold">
               <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
               </svg>
             </div>
             <div>
               <h3 class="font-bold text-white">Interactive Gameplay</h3>
-              <p class="mt-1 text-sm text-silver">Click-to-reveal answers, score tracking, category selection, and built-in rules.</p>
+              <p class="mt-1 text-sm text-silver">Click-to-reveal answers, live score tracking, wheel spin, and clear game rules.</p>
             </div>
           </div>
 
           <!-- Benefit 5 -->
           <div class="flex items-start gap-4 rounded-2xl border border-gold/25 bg-midnight/85 p-6 shadow-md">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-royal text-gold border border-gold/30">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-royal text-gold">
               <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
               </svg>
             </div>
             <div>
-              <h3 class="font-bold text-white">Festive Music &amp; Sound Effects</h3>
-              <p class="mt-1 text-sm text-silver">Lively background music and crisp audio cues with adjustable sound controls.</p>
+              <h3 class="font-bold text-white">Background Music &amp; Sound Effects</h3>
+              <p class="mt-1 text-sm text-silver">Festive background music and audio cues with easy on/off sound controls.</p>
             </div>
           </div>
 
           <!-- Benefit 6 -->
           <div class="flex items-start gap-4 rounded-2xl border border-gold/25 bg-midnight/85 p-6 shadow-md">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-royal text-gold border border-gold/30">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-royal text-gold">
               <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
             <div>
-              <h3 class="font-bold text-white">Countdown Timers &amp; Fireworks</h3>
-              <p class="mt-1 text-sm text-silver">Built-in round timers and celebratory firework animations boost excitement.</p>
+              <h3 class="font-bold text-white">Countdown Timers and Fireworks</h3>
+              <p class="mt-1 text-sm text-silver">Built-in round timers and celebratory firework animations elevate every round.</p>
             </div>
           </div>
 
           <!-- Benefit 7 -->
           <div class="flex items-start gap-4 rounded-2xl border border-gold/25 bg-midnight/85 p-6 shadow-md">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-royal text-gold border border-gold/30">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-royal text-gold">
               <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
               </svg>
             </div>
             <div>
               <h3 class="font-bold text-white">Fullscreen Experience</h3>
-              <p class="mt-1 text-sm text-silver">One-click fullscreen mode turns your screen into a true party game show.</p>
+              <p class="mt-1 text-sm text-silver">One-click fullscreen mode transforms any screen into a true party game stage.</p>
             </div>
           </div>
 
           <!-- Benefit 8 -->
           <div class="flex items-start gap-4 rounded-2xl border border-gold/25 bg-midnight/85 p-6 shadow-md">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-royal text-gold border border-gold/30">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-royal text-gold">
               <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636a9 9 0 010 12.728m0 0l-2.829-2.829m2.829 2.829L21 21M15.536 8.464a5 5 0 010 7.072m0 0l-2.829-2.829m-4.243 2.829a4.978 4.978 0 01-1.414-2.83m-1.414 5.658a9 9 0 01-2.167-9.238m7.824 2.167a1 1 0 111.414 1.414m-1.414-1.414L3 3m8.293 8.293l1.414 1.414" />
               </svg>
             </div>
             <div>
-              <h3 class="font-bold text-white">Offline Gameplay After Setup</h3>
-              <p class="mt-1 text-sm text-silver">Once downloaded and extracted, play smoothly without relying on Wi-Fi.</p>
+              <h3 class="font-bold text-white">Offline Gameplay After Downloading</h3>
+              <p class="mt-1 text-sm text-silver">Once saved to your device, play smoothly offline without relying on internet access.</p>
             </div>
           </div>
 
           <!-- Benefit 9 -->
           <div class="flex items-start gap-4 rounded-2xl border border-gold/25 bg-midnight/85 p-6 shadow-md">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-royal text-gold border border-gold/30">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-royal text-gold">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-white">Single HTML File</h3>
+              <p class="mt-1 text-sm text-silver">Delivered as one clean, self-contained HTML file ready to open immediately.</p>
+            </div>
+          </div>
+
+          <!-- Benefit 10 -->
+          <div class="flex items-start gap-4 rounded-2xl border border-gold/25 bg-midnight/85 p-6 shadow-md">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-royal text-gold">
               <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
             </div>
             <div>
-              <h3 class="font-bold text-white">No Application Installation Required</h3>
-              <p class="mt-1 text-sm text-silver">No app store accounts or complicated installs—just open directly in your web browser.</p>
+              <h3 class="font-bold text-white">No Application Installation</h3>
+              <p class="mt-1 text-sm text-silver">No app store downloads or accounts—just open directly in your web browser.</p>
             </div>
           </div>
+
+          <!-- Benefit 11 -->
+          <div class="flex items-start gap-4 rounded-2xl border border-gold/25 bg-midnight/85 p-6 shadow-md sm:col-span-2 lg:col-span-1">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-royal text-gold">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-white">No Complicated Setup</h3>
+              <p class="mt-1 text-sm text-silver">Download, open in your browser, and start playing in seconds.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5 — 4-MINUTE PROMOTIONAL VIDEO SECTION
+         ====================================================================== -->
+    <section id="video-walkthrough" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="inline-block rounded-full border border-gold/35 bg-royal/70 px-4 py-1 text-xs font-bold uppercase tracking-widest text-gold">
+            Official 4-Minute Walkthrough
+          </span>
+          <h2 class="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
+            SEE THE GAME <span class="gold-gradient-text">IN ACTION!</span>
+          </h2>
+          <p class="mt-4 text-base text-silver sm:text-lg">
+            Watch a complete walkthrough and discover all the fun waiting inside.
+          </p>
+        </div>
+
+        <!-- Responsive 16:9 Video Player Container -->
+        <div class="mt-12 rounded-3xl border border-gold/35 bg-gradient-to-b from-royal/80 to-midnight/95 p-4 shadow-card sm:p-8">
+          <div id="promo-video-container" data-video-player class="relative aspect-video w-full overflow-hidden rounded-2xl border border-gold/40 bg-midnight shadow-inner">
+            <iframe
+              src="https://www.youtube.com/embed/3Zy-nI-f3bw?autoplay=0&rel=0"
+              title="New Year's Eve Party Games 2027 - 4-Minute Walkthrough"
+              class="h-full w-full border-0"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <p class="mt-4 text-center text-sm font-medium text-silver sm:text-base">
+            A complete 4-minute walkthrough of the actual game.
+          </p>
         </div>
       </div>
     </section>
@@ -841,13 +861,13 @@
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-3xl text-center">
           <span class="inline-block rounded-full border border-gold/35 bg-midnight/80 px-4 py-1 text-xs font-bold uppercase tracking-widest text-gold">
-            Simple &amp; Fast Setup
+            DOWNLOAD. OPEN. PLAY. THAT'S IT!
           </span>
           <h2 class="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
             HOW IT <span class="gold-gradient-text">WORKS</span>
           </h2>
           <p class="mt-4 text-base text-silver sm:text-lg">
-            Start playing in minutes—no technical skills or complicated software installation needed.
+            Start playing in seconds—delivered as one single downloadable HTML file.
           </p>
         </div>
 
@@ -859,9 +879,9 @@
               1
             </div>
             <p class="mt-5 text-xs font-extrabold uppercase tracking-widest text-gold">STEP 1 — PURCHASE</p>
-            <h3 class="mt-2 font-display text-xl font-bold text-white">Complete Secure Checkout</h3>
+            <h3 class="mt-2 font-display text-xl font-bold text-white">Secure PayPal Checkout</h3>
             <p class="mt-3 text-sm leading-relaxed text-silver">
-              Complete your secure checkout through PayPal in just a few clicks.
+              Complete your secure checkout through PayPal.
             </p>
           </div>
 
@@ -871,9 +891,9 @@
               2
             </div>
             <p class="mt-5 text-xs font-extrabold uppercase tracking-widest text-gold">STEP 2 — DOWNLOAD</p>
-            <h3 class="mt-2 font-display text-xl font-bold text-white">Get Your Digital ZIP File</h3>
+            <h3 class="mt-2 font-display text-xl font-bold text-white">Single HTML Game File</h3>
             <p class="mt-3 text-sm leading-relaxed text-silver">
-              Get your digital ZIP file containing all game files and the simple setup guide right after payment.
+              Download your single HTML game file directly to your device.
             </p>
           </div>
 
@@ -882,19 +902,21 @@
             <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-gold bg-royal font-display text-xl font-extrabold text-gold shadow-gold">
               3
             </div>
-            <p class="mt-5 text-xs font-extrabold uppercase tracking-widest text-gold">STEP 3 — PLAY &amp; CELEBRATE!</p>
-            <h3 class="mt-2 font-display text-xl font-bold text-white">Extract, Open &amp; Enjoy</h3>
+            <p class="mt-5 text-xs font-extrabold uppercase tracking-widest text-gold">STEP 3 — OPEN &amp; PLAY</p>
+            <h3 class="mt-2 font-display text-xl font-bold text-white">Open in Browser &amp; Enjoy!</h3>
             <p class="mt-3 text-sm leading-relaxed text-silver">
-              Extract the files, open the game in your modern web browser, and enjoy!
+              Open the downloaded HTML file in a compatible modern browser and enjoy!
             </p>
           </div>
         </div>
 
-        <!-- Setup Tutorial Video Note -->
-        <div class="mx-auto mt-10 max-w-2xl rounded-2xl border border-gold/30 bg-midnight/85 px-6 py-4 text-center shadow-md">
-          <p class="flex flex-wrap items-center justify-center gap-2 text-sm font-medium text-silver">
-            <span class="text-lg">🎥</span>
-            <span><strong class="text-gold">Helpful Note:</strong> A step-by-step setup tutorial video is included so you can launch your party games effortlessly.</span>
+        <!-- Highlight Banner -->
+        <div class="mx-auto mt-10 max-w-3xl rounded-2xl border border-gold/40 bg-midnight/90 px-6 py-5 text-center shadow-md">
+          <p class="font-display text-sm font-extrabold tracking-wider text-gold sm:text-base">
+            NO INSTALLATION. NO COMPLICATED SETUP.
+          </p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-widest text-white sm:text-sm">
+            DOWNLOAD. OPEN. PLAY. THAT'S IT!
           </p>
         </div>
       </div>
@@ -918,10 +940,10 @@
                 New Year's Eve Party Games 2027 runs directly through a modern web browser on <strong class="text-white">compatible computers, tablets, and smartphones</strong>—with no application installation required.
               </p>
               <p class="mt-3 text-base leading-relaxed text-silver">
-                Once you download and extract the ZIP files onto your device, the game is designed to work <strong class="text-gold">completely offline</strong>, making it ideal for living-room gatherings, family trips, or holiday cabins.
+                Once you download the single HTML file onto your device, the game is designed to work <strong class="text-gold">completely offline</strong>, making it ideal for living-room gatherings, family trips, or holiday celebrations anywhere.
               </p>
               <p class="mt-4 text-xs text-silver/80">
-                *Requires a compatible modern web browser (such as Chrome, Edge, Safari, or Firefox) and standard ZIP file extraction. Compatibility may vary on older devices or built-in Smart TV browsers.
+                *Requires a compatible modern web browser (such as Chrome, Edge, Safari, or Firefox). Compatibility may vary on older devices or built-in Smart TV browsers.
               </p>
             </div>
 
@@ -931,14 +953,14 @@
                 <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-royal text-2xl">💻</div>
                 <div>
                   <h3 class="font-bold text-white">Computers &amp; Laptops</h3>
-                  <p class="text-xs text-silver">Windows &amp; Mac modern browsers (great for HDMI TV display)</p>
+                  <p class="text-xs text-silver">Compatible Windows &amp; Mac browsers (easy to connect to a big screen)</p>
                 </div>
               </div>
               <div class="flex items-center gap-4 rounded-2xl border border-gold/25 bg-midnight/90 p-4">
                 <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-royal text-2xl">📱</div>
                 <div>
                   <h3 class="font-bold text-white">Tablets</h3>
-                  <p class="text-xs text-silver">Compatible iPad &amp; Android tablets with touch controls</p>
+                  <p class="text-xs text-silver">Compatible iPad &amp; Android tablets with responsive touch controls</p>
                 </div>
               </div>
               <div class="flex items-center gap-4 rounded-2xl border border-gold/25 bg-midnight/90 p-4">
@@ -991,7 +1013,7 @@
               </svg>
             </button>
             <div class="faq-answer px-6 pb-0 text-sm leading-relaxed text-silver sm:text-base">
-              No. Open the game using a compatible modern web browser.
+              No. Simply open the downloaded HTML file using a compatible modern web browser.
             </div>
           </div>
 
@@ -1004,7 +1026,7 @@
               </svg>
             </button>
             <div class="faq-answer px-6 pb-0 text-sm leading-relaxed text-silver sm:text-base">
-              Yes. Once downloaded and extracted, the game is designed to work offline.
+              Yes. The game is designed to work offline after downloading.
             </div>
           </div>
 
@@ -1050,13 +1072,13 @@
           <!-- FAQ 7 -->
           <div class="faq-item rounded-2xl border border-gold/30 bg-midnight/90 transition">
             <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-bold text-white sm:text-lg" aria-expanded="false">
-              <span>7. Do I need to be connected to the internet while playing?</span>
+              <span>7. How is the product delivered?</span>
               <svg class="faq-chevron h-5 w-5 shrink-0 text-gold transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
             <div class="faq-answer px-6 pb-0 text-sm leading-relaxed text-silver sm:text-base">
-              No. Internet access is needed for purchasing and downloading, but not for offline gameplay after setup.
+              The product is delivered as a single HTML file. Just download it and open it in a compatible modern web browser.
             </div>
           </div>
         </div>
@@ -1073,7 +1095,7 @@
           <div class="pointer-events-none absolute -top-20 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-gold/20 blur-3xl"></div>
 
           <span class="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-midnight/80 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold">
-            🥂 Ready To Welcome 2027?
+            🎆 Ready To Welcome 2027?
           </span>
 
           <h2 class="mt-6 font-display text-3xl font-extrabold leading-tight text-white sm:text-5xl">
@@ -1086,7 +1108,7 @@
 
           <!-- Large Gold Final CTA Button -->
           <div class="mt-10 flex flex-col items-center">
-            <a href="#" data-paypal-link class="gold-cta-btn pulse-gold inline-flex w-full max-w-lg items-center justify-center gap-3 rounded-2xl px-8 py-5 text-base font-extrabold uppercase tracking-wider shadow-goldLg sm:w-auto sm:px-12 sm:text-lg">
+            <a href="https://www.paypal.com/ncp/payment/FHVFKXC784F8S" target="_blank" rel="noopener noreferrer" data-paypal-link class="gold-cta-btn pulse-gold inline-flex w-full max-w-lg items-center justify-center gap-3 rounded-2xl px-8 py-5 text-base font-extrabold uppercase tracking-wider shadow-goldLg sm:w-auto sm:px-12 sm:text-lg">
               <span>GET YOUR DIGITAL GAME BUNDLE NOW!</span>
               <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -1113,7 +1135,7 @@
         NEW YEAR'S EVE PARTY GAMES <span class="text-gold">2027</span>
       </p>
       <p class="mt-2 text-xs text-silver/80">
-        Digital Interactive Party Game Bundle • 12 Games &amp; 355 Activities • Instant ZIP Download
+        12 Interactive Party Games • 355 Activities • Single Downloadable HTML File
       </p>
       <p class="mt-4 text-xs text-silver/60">
         &copy; 2026–2027 New Year's Eve Party Games. All rights reserved.
@@ -1122,22 +1144,20 @@
   </footer>
 
   <!-- ========================================================================
-       FLOATING WHATSAPP CONTACT BUTTON (BOTTOM RIGHT)
+       DISCREET FLOATING EMAIL CONTACT BUTTON (GMAIL / DEFAULT EMAIL CLIENT)
        ======================================================================== -->
-  <div id="whatsapp-widget" class="fixed bottom-5 right-5 z-50">
+  <div id="email-contact-widget" class="fixed bottom-5 right-5 z-50">
     <a
-      id="whatsapp-btn"
-      href="#"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with us on WhatsApp"
-      class="group flex items-center gap-2.5 rounded-full border border-white/20 bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-xl transition hover:scale-105 hover:bg-[#20BD5A]"
+      id="email-contact-btn"
+      href="mailto:workojobso415@gmail.com?subject=Question%20About%20New%20Year's%20Eve%20Party%20Games%202027"
+      aria-label="Need Help? Email Us"
+      class="group flex items-center gap-2.5 rounded-full border border-gold/60 bg-royal/95 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-xl backdrop-blur-md transition hover:scale-105 hover:border-gold hover:bg-midnight sm:text-sm"
     >
-      <!-- WhatsApp SVG Icon -->
-      <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 005.74 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.41zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 7c0 5.45-4.44 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+      <!-- Professional Email Icon -->
+      <svg class="h-5 w-5 text-gold transition group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
       </svg>
-      <span class="hidden sm:inline">Questions? Chat on WhatsApp</span>
+      <span>NEED HELP? EMAIL US</span>
     </a>
   </div>
 
@@ -1151,7 +1171,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
       </div>
-      <h3 id="modal-title" class="mt-4 font-display text-lg font-bold text-white">Placeholder Link</h3>
+      <h3 id="modal-title" class="mt-4 font-display text-lg font-bold text-white">Configuration Reminder</h3>
       <p id="modal-body" class="mt-2 text-sm leading-relaxed text-silver"></p>
       <button id="modal-close" type="button" class="gold-cta-btn mt-6 w-full rounded-xl py-2.5 text-sm font-bold uppercase tracking-wider">
         Got It
@@ -1160,7 +1180,7 @@
   </div>
 
   <!-- ========================================================================
-       VANILLA JAVASCRIPT: NAVIGATION, FAQ, PAYPAL/WHATSAPP BINDINGS & FIREWORKS
+       VANILLA JAVASCRIPT: NAVIGATION, FAQ, PAYPAL/EMAIL BINDINGS & FIREWORKS
        ======================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -1189,7 +1209,6 @@
         const trigger = item.querySelector('.faq-trigger');
         const answer = item.querySelector('.faq-answer');
 
-        // Set initial padding for active item
         if (item.classList.contains('active')) {
           answer.style.paddingBottom = '1.25rem';
         }
@@ -1197,14 +1216,12 @@
         trigger.addEventListener('click', () => {
           const isCurrentlyActive = item.classList.contains('active');
 
-          // Close all items
           faqItems.forEach((otherItem) => {
             otherItem.classList.remove('active');
             otherItem.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
             otherItem.querySelector('.faq-answer').style.paddingBottom = '0';
           });
 
-          // Open clicked item if it wasn't already open
           if (!isCurrentlyActive) {
             item.classList.add('active');
             trigger.setAttribute('aria-expanded', 'true');
@@ -1213,7 +1230,7 @@
         });
       });
 
-      // 3. Modal Helper for Placeholder Links (Never uses alert())
+      // 3. Modal Helper for Placeholder Links
       const infoModal = document.getElementById('info-modal');
       const modalTitle = document.getElementById('modal-title');
       const modalBody = document.getElementById('modal-body');
@@ -1238,49 +1255,108 @@
         }
       });
 
-      // 4. Bind PayPal Payment Links
+      // Helper to detect valid configured links
+      function isValidConfigValue(val) {
+        return typeof val === 'string' && val.trim().length > 0 && !val.trim().startsWith('PASTE_YOUR_');
+      }
+
+      // 4. Bind All PayPal Purchase Buttons to CONFIG.PAYPAL_LINK
       const paypalButtons = document.querySelectorAll('[data-paypal-link]');
-      const isPaypalConfigured =
-        SITE_CONFIG.paypalPaymentUrl &&
-        !SITE_CONFIG.paypalPaymentUrl.includes('[INSERT PAYPAL');
+      const paypalUrl = (typeof CONFIG !== 'undefined' && isValidConfigValue(CONFIG.PAYPAL_LINK))
+        ? CONFIG.PAYPAL_LINK.trim()
+        : '';
 
       paypalButtons.forEach((btn) => {
-        if (isPaypalConfigured) {
-          btn.setAttribute('href', SITE_CONFIG.paypalPaymentUrl);
+        if (paypalUrl) {
+          btn.setAttribute('href', paypalUrl);
+          btn.setAttribute('target', '_blank');
+          btn.setAttribute('rel', 'noopener noreferrer');
         } else {
+          btn.removeAttribute('target');
+          btn.setAttribute('href', '#');
           btn.addEventListener('click', (e) => {
             e.preventDefault();
             showPlaceholderModal(
-              'PayPal Checkout Link Ready',
-              'Replace "[INSERT PAYPAL PAYMENT LINK HERE]" inside SITE_CONFIG in index.html with your real PayPal payment URL to redirect customers directly to checkout.'
+              'PayPal Link Missing',
+              'Please add your PayPal payment link to CONFIG.PAYPAL_LINK at the top of this HTML file.'
             );
           });
         }
       });
 
-      // 5. Bind Floating WhatsApp Button
-      const whatsappBtn = document.getElementById('whatsapp-btn');
-      const cleanNumber = (SITE_CONFIG.whatsappNumber || '').replace(/[^\d]/g, '');
-      const isWhatsappConfigured =
-        cleanNumber.length >= 7 &&
-        !SITE_CONFIG.whatsappNumber.includes('[INSERT WHATSAPP');
+      // 5. Bind Promotional Video Players to CONFIG.VIDEO_LINK (YouTube, Vimeo, Google Drive, or MP4)
+      function toVideoEmbedHtml(rawUrl) {
+        const url = rawUrl.trim();
 
-      if (whatsappBtn) {
-        if (isWhatsappConfigured) {
-          const encodedMsg = encodeURIComponent(SITE_CONFIG.whatsappMessage);
-          whatsappBtn.setAttribute('href', `https://wa.me/${cleanNumber}?text=${encodedMsg}`);
+        // YouTube watch, youtu.be, shorts, or embed URLs -> no-autoplay embed URL
+        const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        if (ytMatch && ytMatch[1]) {
+          const embedSrc = `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=0&rel=0`;
+          return `<iframe src="${embedSrc}" title="New Year's Eve Party Games 2027 - 4-Minute Walkthrough" class="h-full w-full border-0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
+        }
+
+        // Vimeo URLs -> no-autoplay embed URL
+        const vimeoMatch = url.match(/(?:vimeo\.com\/(?:video\/)?)(\d+)/);
+        if (vimeoMatch && vimeoMatch[1]) {
+          const embedSrc = `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=0`;
+          return `<iframe src="${embedSrc}" title="New Year's Eve Party Games 2027 - 4-Minute Walkthrough" class="h-full w-full border-0" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+        }
+
+        // Google Drive video links -> preview embed URL
+        const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([a-zA-Z0-9_-]+)/);
+        if (driveMatch && driveMatch[1]) {
+          const embedSrc = `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+          return `<iframe src="${embedSrc}" title="New Year's Eve Party Games 2027 - 4-Minute Walkthrough" class="h-full w-full border-0" allow="fullscreen" allowfullscreen loading="lazy"></iframe>`;
+        }
+
+        // Direct MP4/WebM/OGG video file
+        if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+          return `<video controls preload="metadata" playsinline class="h-full w-full bg-black object-contain"><source src="${url}" />Your browser does not support the video tag.</video>`;
+        }
+
+        return `<iframe src="${url}" title="New Year's Eve Party Games 2027 - 4-Minute Walkthrough" class="h-full w-full border-0" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+      }
+
+      const videoUrl = (typeof CONFIG !== 'undefined' && isValidConfigValue(CONFIG.VIDEO_LINK))
+        ? CONFIG.VIDEO_LINK.trim()
+        : '';
+      const videoContainers = document.querySelectorAll('[data-video-player]');
+
+      if (videoUrl) {
+        const embedMarkup = toVideoEmbedHtml(videoUrl);
+        videoContainers.forEach((container) => {
+          const existingIframe = container.querySelector('iframe');
+          const expectedSrcMatch = embedMarkup.match(/src="([^"]+)"/);
+          if (existingIframe && expectedSrcMatch && existingIframe.getAttribute('src') === expectedSrcMatch[1]) {
+            return;
+          }
+          container.innerHTML = embedMarkup;
+        });
+      }
+
+      // 6. Bind Contact Button to CONFIG.CONTACT_EMAIL with Required Subject
+      const emailBtn = document.getElementById('email-contact-btn');
+      const contactEmail = (typeof CONFIG !== 'undefined' && isValidConfigValue(CONFIG.CONTACT_EMAIL))
+        ? CONFIG.CONTACT_EMAIL.trim()
+        : '';
+
+      if (emailBtn) {
+        if (contactEmail && contactEmail.includes('@')) {
+          const subject = encodeURIComponent("Question About New Year's Eve Party Games 2027");
+          emailBtn.setAttribute('href', `mailto:${contactEmail}?subject=${subject}`);
         } else {
-          whatsappBtn.addEventListener('click', (e) => {
+          emailBtn.setAttribute('href', '#');
+          emailBtn.addEventListener('click', (e) => {
             e.preventDefault();
             showPlaceholderModal(
-              'WhatsApp Number Placeholder',
-              'Replace "[INSERT WHATSAPP NUMBER WITH COUNTRY CODE HERE]" inside SITE_CONFIG in index.html with your WhatsApp phone number (e.g., 15551234567).'
+              'Contact Email Missing',
+              'Please add your Gmail address to CONFIG.CONTACT_EMAIL at the top of this HTML file.'
             );
           });
         }
       }
 
-      // 6. Subtle Ambient Gold Stars & Occasional Soft Fireworks Canvas
+      // 7. Subtle Ambient Gold Stars & Occasional Soft Fireworks Canvas
       const canvas = document.getElementById('fireworks-canvas');
       const ctx = canvas.getContext('2d');
       let width = (canvas.width = window.innerWidth);
@@ -1291,8 +1367,7 @@
         height = canvas.height = window.innerHeight;
       });
 
-      // Create subtle twinkling stars
-      const stars = Array.from({ length: 48 }, () => ({
+      const stars = Array.from({ length: 50 }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
         radius: Math.random() * 1.5 + 0.4,
@@ -1300,7 +1375,6 @@
         delta: (Math.random() * 0.012 + 0.003) * (Math.random() < 0.5 ? 1 : -1),
       }));
 
-      // Soft champagne-gold firework particles
       let particles = [];
 
       function spawnSubtleFirework() {
@@ -1325,7 +1399,6 @@
         }
       }
 
-      // Trigger a gentle firework burst periodically
       setTimeout(spawnSubtleFirework, 1200);
       setInterval(() => {
         if (!document.hidden && particles.length < 60) {
@@ -1336,7 +1409,6 @@
       function renderAmbientCanvas() {
         ctx.clearRect(0, 0, width, height);
 
-        // Draw twinkling stars
         for (const star of stars) {
           star.alpha += star.delta;
           if (star.alpha <= 0.1 || star.alpha >= 0.75) {
@@ -1348,12 +1420,11 @@
           ctx.fill();
         }
 
-        // Draw firework particles
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.015; // gentle gravity
+          p.vy += 0.015;
           p.alpha -= p.decay;
 
           if (p.alpha <= 0) {
