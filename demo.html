@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>FREE DEMO — NEW YEAR'S EVE PARTY GAMES 2027</title>
+<style>
+  :root {
+    --navy-deep: #060b19;
+    --navy-card: #0e172f;
+    --navy-elevated: #162347;
+    --royal-blue: #1e3a8a;
+    --royal-accent: #2563eb;
+    --gold-primary: #eab308;
+    --gold-light: #fef08a;
+    --gold-metallic: #d4af37;
+    --gold-warm: #f59e0b;
+    --silver-soft: #cbd5e1;
+    --white-pure: #ffffff;
+    --success: #10b981;
+    --danger: #ef4444;
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --shadow-gold: 0 8px 30px rgba(212, 175, 55, 0.22);
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --font-main: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-display: Georgia, "Times New Roman", serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #13224c 0%, var(--navy-deep) 75%);
+    color: var(--white-pure);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  body.reduced-motion * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Background Celebration Canvas */
+  #fx-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Free Demo Top Banner */
+  .demo-banner {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: linear-gradient(90deg, #091126 0%, #172a5c 50%, #091126 100%);
+    border-bottom: 1px solid rgba(234, 179, 8, 0.55);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 18px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(10px);
+  }
+
+  .demo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(234, 179, 8, 0.16);
+    border: 1px solid var(--gold-primary);
+    color: var(--gold-light);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .demo-unlock-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #facc15 0%, #d4af37 50%, #b45309 100%);
+    color: #060b19;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(234, 179, 8, 0.35);
+    transition: transform 0.15s ease, filter 0.2s ease;
+  }
+
+  .demo-unlock-link:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.07);
+  }
+
+  /* Main Container */
+  .app-shell {
+    position: relative;
+    z-index: 2;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 16px 40px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top Navigation Bar */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    background: rgba(14, 23, 47, 0.88);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: var(--radius-md);
+    backdrop-filter: blur(10px);
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .brand-mini-title {
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-metallic));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    text-align: center;
+    user-select: none;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #facc15 0%, #d4af37 50%, #b45309 100%);
+    color: #060b19;
+    box-shadow: 0 4px 16px rgba(234, 179, 8, 0.35);
+  }
+
+  .btn-gold:hover {
+    box-shadow: 0 6px 22px rgba(234, 179, 8, 0.55);
+    filter: brightness(1.06);
+  }
+
+  .btn-royal {
+    background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+    color: var(--white-pure);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .btn-royal:hover {
+    filter: brightness(1.12);
+  }
+
+  .btn-outline {
+    background: rgba(22, 35, 71, 0.75);
+    color: var(--gold-light);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+  }
+
+  .btn-outline:hover {
+    background: rgba(212, 175, 55, 0.16);
+  }
+
+  .btn-success {
+    background: linear-gradient(135deg, #10b981, #047857);
+    color: var(--white-pure);
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: var(--white-pure);
+  }
+
+  .btn-sm {
+    padding: 7px 12px;
+    font-size: 0.84rem;
+    min-height: 36px;
+  }
+
+  .btn-lg {
+    padding: 15px 28px;
+    font-size: 1.1rem;
+    border-radius: var(--radius-md);
+  }
+
+  /* Views / Screens */
+  .screen {
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards & Panels */
+  .panel {
+    background: linear-gradient(180deg, rgba(22, 35, 71, 0.92) 0%, rgba(14, 23, 47, 0.96) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.32);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #fef9c3 0%, #eab308 45%, #d97706 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Welcome Hero */
+  .hero-box {
+    text-align: center;
+    padding: 36px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.16);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    color: var(--gold-light);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.3rem);
+    font-weight: 900;
+    line-height: 1.12;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-year {
+    font-size: clamp(3rem, 8vw, 5.2rem);
+    font-weight: 900;
+    letter-spacing: 6px;
+    line-height: 1;
+    margin: 8px 0 14px;
+    text-shadow: 0 0 30px rgba(234, 179, 8, 0.45);
+  }
+
+  .hero-subtitle {
+    color: var(--silver-soft);
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    max-width: 680px;
+    margin: 0 auto 26px;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .feature-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .pill {
+    background: rgba(6, 11, 25, 0.65);
+    border: 1px solid rgba(203, 213, 225, 0.2);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--silver-soft);
+  }
+
+  /* Active Turn & Score Strip */
+  .status-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    background: rgba(14, 23, 47, 0.9);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+  }
+
+  .status-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .status-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--silver-soft);
+  }
+
+  .status-value {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--gold-light);
+  }
+
+  /* Category Grid */
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .cat-card {
+    background: linear-gradient(160deg, #16244a 0%, #0d1630 100%);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+  }
+
+  .cat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold-primary);
+    box-shadow: var(--shadow-gold);
+  }
+
+  .cat-card.unlocked-demo {
+    border: 1.5px solid var(--gold-primary);
+    box-shadow: 0 6px 24px rgba(234, 179, 8, 0.16);
+  }
+
+  .cat-card.exhausted {
+    opacity: 0.72;
+    border-color: rgba(203, 213, 225, 0.25);
+  }
+
+  /* Locked Game Card Styling */
+  .cat-card.locked-demo {
+    opacity: 0.62;
+    background: linear-gradient(160deg, #101933 0%, #080e20 100%);
+    border: 1px solid rgba(203, 213, 225, 0.2);
+  }
+
+  .cat-card.locked-demo:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+    border-color: rgba(234, 179, 8, 0.55);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  }
+
+  .cat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .cat-icon {
+    font-size: 1.9rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cat-badge {
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.22);
+    border: 1px solid rgba(16, 185, 129, 0.55);
+    color: #6ee7b7;
+  }
+
+  .cat-badge.done {
+    background: rgba(37, 99, 235, 0.25);
+    border-color: rgba(96, 165, 250, 0.45);
+    color: #93c5fd;
+  }
+
+  .cat-badge.locked {
+    background: rgba(234, 179, 8, 0.14);
+    border-color: rgba(234, 179, 8, 0.4);
+    color: var(--gold-light);
+  }
+
+  .cat-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--white-pure);
+  }
+
+  .cat-desc {
+    font-size: 0.88rem;
+    color: var(--silver-soft);
+  }
+
+  /* Gameplay Stage */
+  .game-stage-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+  }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(6, 11, 25, 0.75);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+  }
+
+  .timer-display {
+    font-size: 1.45rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: var(--gold-primary);
+    min-width: 58px;
+    text-align: center;
+  }
+
+  .timer-display.urgent {
+    color: var(--danger);
+    animation: pulseUrgent 0.7s infinite alternate;
+  }
+
+  @keyframes pulseUrgent {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+  }
+
+  .prompt-card {
+    background: radial-gradient(circle at top right, #1d3163, #0b1329);
+    border: 2px solid rgba(212, 175, 55, 0.45);
+    border-radius: var(--radius-lg);
+    padding: 28px 22px;
+    text-align: center;
+    margin: 16px 0;
+    box-shadow: var(--shadow-gold);
+  }
+
+  .prompt-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.16);
+    color: var(--gold-light);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+  }
+
+  .tag-bonus {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #060b19;
+    border: none;
+  }
+
+  .prompt-text {
+    font-size: clamp(1.3rem, 3.2vw, 2rem);
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--white-pure);
+    margin: 10px 0;
+  }
+
+  .scramble-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 18px 0;
+  }
+
+  .tile {
+    width: 44px;
+    height: 50px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #fef08a, #d4af37);
+    color: #060b19;
+    font-size: 1.5rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Multiple Choice Options */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+    text-align: left;
+  }
+
+  .option-btn {
+    background: rgba(22, 35, 71, 0.9);
+    border: 1px solid rgba(203, 213, 225, 0.28);
+    border-radius: var(--radius-md);
+    padding: 15px 18px;
+    color: var(--white-pure);
+    font-size: 1.02rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.16s ease;
+    min-height: 54px;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--gold-primary);
+    background: rgba(37, 99, 235, 0.25);
+  }
+
+  .option-btn.correct {
+    background: rgba(16, 185, 129, 0.28);
+    border-color: #10b981;
+    color: #a7f3d0;
+  }
+
+  .option-btn.wrong {
+    background: rgba(239, 68, 68, 0.25);
+    border-color: #ef4444;
+    color: #fecaca;
+  }
+
+  .option-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.2);
+    color: var(--gold-light);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Answer Reveal Box */
+  .answer-box {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: var(--radius-md);
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    display: none;
+  }
+
+  .answer-box.visible {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .answer-heading {
+    color: #6ee7b7;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .answer-main {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--white-pure);
+    margin-bottom: 6px;
+  }
+
+  .answer-note {
+    font-size: 0.95rem;
+    color: var(--silver-soft);
+  }
+
+  /* Scoring Controls */
+  .award-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Forms & Setup */
+  .setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  input[type="text"], select {
+    flex: 1;
+    background: rgba(6, 11, 25, 0.85);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    color: var(--white-pure);
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    min-height: 44px;
+  }
+
+  input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: var(--gold-primary);
+  }
+
+  .player-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 340px;
+    overflow-y: auto;
+  }
+
+  .player-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(6, 11, 25, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Wheel Container */
+  .wheel-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+  }
+
+  .wheel-stage {
+    position: relative;
+    width: min(340px, 82vw);
+    height: min(340px, 82vw);
+  }
+
+  .wheel-pointer {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 28px solid var(--gold-primary);
+    z-index: 5;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  }
+
+  #wheel-canvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 6px solid var(--gold-metallic);
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.35);
+  }
+
+  /* Midnight Countdown Overlay */
+  .countdown-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: radial-gradient(circle at center, #172a5c 0%, #040712 85%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .countdown-overlay.active {
+    display: flex;
+  }
+
+  .countdown-num {
+    font-size: clamp(6rem, 22vw, 13rem);
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(180deg, #fef9c3, #eab308, #b45309);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 35px rgba(234, 179, 8, 0.6));
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #16244a;
+    border: 1px solid var(--gold-primary);
+    color: var(--white-pure);
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    z-index: 100;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    transition: transform 0.25s ease;
+    max-width: 92vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Modal Dialog */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 16, 0.85);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-backdrop.active {
+    display: flex;
+  }
+
+  .modal-card {
+    background: var(--navy-card);
+    border: 1px solid var(--gold-metallic);
+    border-radius: var(--radius-lg);
+    max-width: 620px;
+    width: 100%;
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 26px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .leaderboard-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    background: rgba(6, 11, 25, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 8px;
+  }
+
+  .leaderboard-row.first {
+    background: linear-gradient(90deg, rgba(234, 179, 8, 0.25), rgba(14, 23, 47, 0.9));
+    border-color: var(--gold-primary);
+  }
+
+  /* Enhanced presentation controls */
+  .fullscreen-active .app-shell { max-width: 100%; padding: 10px 18px 28px; }
+  .fullscreen-active .panel { padding: clamp(18px, 2.4vw, 34px); }
+  .fullscreen-active .prompt-card { min-height: 38vh; }
+  .fullscreen-active .prompt-text { font-size: clamp(1.5rem, 3vw, 2.8rem); }
+  .fullscreen-active .topbar { position: sticky; top: 54px; z-index: 10; }
+  .settings-row { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.1); }
+  .settings-row:last-child { border-bottom:0; }
+  .settings-row input[type=range] { width:min(220px, 48vw); accent-color:var(--gold-primary); }
+  .game-guide-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin:14px 0; }
+  .game-guide-tile { background:rgba(6,11,25,.62); border:1px solid rgba(212,175,55,.24); border-radius:12px; padding:12px; }
+  .game-guide-tile strong { display:block; color:var(--gold-light); margin-bottom:4px; }
+  .game-guide-example { background:rgba(234,179,8,.09); border-left:3px solid var(--gold-primary); padding:12px 14px; border-radius:8px; margin:14px 0; }
+  .music-note { color:var(--silver-soft); font-size:.82rem; }
+  @media (max-width:600px) { .fullscreen-active .topbar { position:relative; top:auto; } .game-guide-grid { grid-template-columns:1fr; } }
+
+  @media (max-width: 600px) {
+    .panel { padding: 16px; }
+    .topbar { padding: 8px 12px; }
+    .btn { padding: 10px 14px; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+<!-- FREE DEMO TOP BAR -->
+<div class="demo-banner" role="region" aria-label="Free Demo Version Notice">
+  <span class="demo-pill">✨ FREE DEMO VERSION — 2 Sample Games</span>
+  <a href="index.html" class="demo-unlock-link">🔓 Unlock All 12 Games ($4.99)</a>
+</div>
+
+<div class="app-shell">
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand-mini" onclick="App.navigate('welcome')" role="button" tabindex="0" aria-label="Return to Welcome Screen">
+      <!-- Original SVG Midnight Clock & Fireworks Logo -->
+      <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="34" r="24" fill="#0e172f" stroke="#eab308" stroke-width="3"/>
+        <circle cx="32" cy="34" r="19" stroke="#fef08a" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="32" y1="34" x2="32" y2="20" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="34" x2="39" y2="24" stroke="#eab308" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="32" cy="34" r="2.5" fill="#ffffff"/>
+        <path d="M12 10L14 14L18 16L14 18L12 22L10 18L6 16L10 14Z" fill="#fde047"/>
+        <path d="M52 8L53.5 11L56.5 12.5L53.5 14L52 17L50.5 14L47.5 12.5L50.5 11Z" fill="#facc15"/>
+        <circle cx="32" cy="7" r="2" fill="#fef08a"/>
+      </svg>
+      <div>
+        <div class="brand-mini-title">NEW YEAR'S EVE 2027</div>
+        <div style="font-size:0.72rem;color:#94a3b8;">Free Demo Edition • Ages 8+</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn btn-outline btn-sm" onclick="App.navigate('menu')">🎮 Games</button>
+      <button class="btn btn-outline btn-sm" onclick="App.navigate('setup')">👥 Players</button>
+      <button class="btn btn-outline btn-sm" onclick="App.openWheelModal()">🎡 Wheel</button>
+      <button class="btn btn-outline btn-sm" onclick="App.triggerRandomChallenge()">⚡ Quick Spin</button>
+      <button class="btn btn-gold btn-sm" onclick="App.startMidnightCountdown()">🕛 2027 Countdown</button>
+      <button class="btn btn-outline btn-sm" id="sound-toggle-btn" onclick="App.toggleSound()">🔊 Effects: ON</button>
+      <button class="btn btn-outline btn-sm" id="music-toggle-btn" onclick="App.toggleMusic()">🎵 Music: OFF</button>
+      <button class="btn btn-outline btn-sm" id="fullscreen-toggle-btn" onclick="App.toggleFullscreen()">⛶ Fullscreen</button>
+      <button class="btn btn-outline btn-sm" onclick="App.openSettingsModal()">⚙️ Settings</button>
+    </div>
+  </header>
+
+  <!-- SCREEN 1: WELCOME -->
+  <section id="screen-welcome" class="screen active">
+    <div class="panel hero-box">
+      <div class="hero-badge">✨ Interactive Free Preview Edition ✨</div>
+      <div style="margin: 0 auto 12px; width: 96px; height: 96px;">
+        <svg viewBox="0 0 120 120" fill="none" aria-label="2027 Midnight Clock Emblem">
+          <defs>
+            <linearGradient id="goldRing" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fef9c3"/>
+              <stop offset="50%" stop-color="#eab308"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="64" r="44" fill="#091126" stroke="url(#goldRing)" stroke-width="5"/>
+          <circle cx="60" cy="64" r="36" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="60" y1="24" x2="60" y2="30" stroke="#fef08a" stroke-width="3"/>
+          <line x1="60" y1="98" x2="60" y2="104" stroke="#fef08a" stroke-width="3"/>
+          <line x1="20" y1="64" x2="26" y2="64" stroke="#fef08a" stroke-width="3"/>
+          <line x1="94" y1="64" x2="100" y2="64" stroke="#fef08a" stroke-width="3"/>
+          <line x1="60" y1="64" x2="60" y2="36" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="60" y1="64" x2="72" y2="44" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="60" cy="64" r="4.5" fill="#eab308"/>
+          <path d="M22 16L25 23L32 26L25 29L22 36L19 29L12 26L19 23Z" fill="#fde047"/>
+          <path d="M98 14L100 19L105 21L100 23L98 28L96 23L91 21L96 19Z" fill="#facc15"/>
+          <path d="M60 4L62 9L67 11L62 13L60 18L58 13L53 11L58 9Z" fill="#fef08a"/>
+        </svg>
+      </div>
+      <h1 class="hero-title gold-gradient-text">NEW YEAR'S EVE PARTY GAMES</h1>
+      <div class="hero-year gold-gradient-text">2027</div>
+      <p class="hero-subtitle">
+        TRY OUR INTERACTIVE PARTY GAME ENGINE FOR FREE!<br>
+        Test 2 Complete Sample Games (10 Sample Prompts) • Sound Effects, Scoreboard &amp; Fireworks Included
+      </p>
+
+      <div class="hero-cta-group">
+        <button class="btn btn-gold btn-lg" onclick="App.navigate('menu')">🕹️ Play Free Demo Games</button>
+        <button class="btn btn-royal btn-lg" onclick="App.navigate('setup')">👥 Test Party Setup</button>
+        <a href="index.html" class="btn btn-outline btn-lg">🔓 Get Full 12-Game Bundle ($4.99)</a>
+      </div>
+
+      <div class="feature-pills">
+        <span class="pill">🎮 2 Sample Games Unlocked</span>
+        <span class="pill">👨‍👩‍👧‍👦 2–12 Players or Teams</span>
+        <span class="pill">🔊 Built-In Sound &amp; Fireworks</span>
+        <span class="pill">🌟 Full Bundle: 12 Games • 373 Questions</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: PLAYER & TEAM SETUP -->
+  <section id="screen-setup" class="screen">
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+        <div>
+          <h2 class="gold-gradient-text" style="font-size:1.6rem;">👥 Player &amp; Team Setup</h2>
+          <p style="color:var(--silver-soft);font-size:0.92rem;">Configure 2 to 12 players in Individual Mode or Team Mode.</p>
+        </div>
+        <button class="btn btn-gold" onclick="App.navigate('menu')">Continue to Demo Hub →</button>
+      </div>
+
+      <div class="setup-grid">
+        <!-- Mode & Team Manager -->
+        <div style="background:rgba(6,11,25,0.55);padding:18px;border-radius:var(--radius-md);border:1px solid rgba(255,255,255,0.1);">
+          <h3 style="margin-bottom:10px;color:var(--gold-light);">1. Play Mode &amp; Teams</h3>
+          <div class="input-row">
+            <button class="btn btn-royal" id="mode-indiv-btn" onclick="App.setPlayMode('individual')" style="flex:1;">🧑 Individual Play</button>
+            <button class="btn btn-outline" id="mode-team-btn" onclick="App.setPlayMode('team')" style="flex:1;">🛡️ Team Play</button>
+          </div>
+
+          <div id="team-editor-box" style="display:none;margin-top:14px;">
+            <label style="display:block;font-size:0.85rem;color:var(--silver-soft);margin-bottom:6px;">Add Team Name:</label>
+            <div class="input-row">
+              <input type="text" id="new-team-input" placeholder="e.g., Golden Stars" maxlength="24">
+              <button class="btn btn-gold" onclick="App.addTeam()">+ Team</button>
+            </div>
+            <div id="team-list" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;"></div>
+          </div>
+
+          <div style="margin-top:18px;">
+            <h3 style="margin-bottom:8px;color:var(--gold-light);">2. Default Round Timer</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-outline btn-sm timer-opt" data-sec="15" onclick="App.setDefaultTimer(15)">15s</button>
+              <button class="btn btn-gold btn-sm timer-opt" data-sec="30" onclick="App.setDefaultTimer(30)">30s</button>
+              <button class="btn btn-outline btn-sm timer-opt" data-sec="60" onclick="App.setDefaultTimer(60)">60s</button>
+              <button class="btn btn-outline btn-sm timer-opt" data-sec="0" onclick="App.setDefaultTimer(0)">No Timer</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Player Roster -->
+        <div style="background:rgba(6,11,25,0.55);padding:18px;border-radius:var(--radius-md);border:1px solid rgba(255,255,255,0.1);">
+          <h3 style="margin-bottom:10px;color:var(--gold-light);">3. Players (<span id="player-count">2</span>/12)</h3>
+          <div class="input-row">
+            <input type="text" id="new-player-input" placeholder="Enter player name..." maxlength="22" onkeydown="if(event.key==='Enter')App.addPlayer()">
+            <button class="btn btn-gold" onclick="App.addPlayer()">+ Add</button>
+          </div>
+          <div class="player-list" id="player-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: MAIN GAME MENU -->
+  <section id="screen-menu" class="screen">
+    <!-- Active Player & Leaderboard Strip -->
+    <div class="status-strip">
+      <div class="status-item">
+        <span class="status-label">Current Turn</span>
+        <span class="status-value" id="strip-turn">Player 1</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Leader</span>
+        <span class="status-value" id="strip-leader">Tie Game (0 pts)</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Demo Prompts Played</span>
+        <span class="status-value" id="strip-progress">0 / 10</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" onclick="App.navigate('scoreboard')">🏆 Scoreboard</button>
+        <button class="btn btn-gold btn-sm" onclick="App.finishParty()">👑 Crown Winner</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+        <div>
+          <h2 class="gold-gradient-text" style="font-size:1.65rem;">🎉 Demo Game Hub (2 Unlocked • 10 Full-Bundle Preview)</h2>
+          <p style="color:var(--silver-soft);font-size:0.92rem;">Play <strong>New Year Trivia</strong> and <strong>Word Scramble</strong> free below, or tap any locked game to unlock all 12 games.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-royal btn-sm" onclick="App.openWheelModal()">🎡 Spin Demo Wheel</button>
+          <button class="btn btn-outline btn-sm" onclick="App.triggerRandomChallenge()">🎲 Random Demo Prompt</button>
+        </div>
+      </div>
+
+      <div class="category-grid" id="category-grid"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: ACTIVE GAMEPLAY -->
+  <section id="screen-play" class="screen">
+    <div class="status-strip">
+      <div class="status-item">
+        <span class="status-label">Active Player / Team</span>
+        <span class="status-value" id="play-turn-display">Player 1</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Demo Sample Remaining</span>
+        <span class="status-value" id="play-remaining-display">5 left</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" onclick="App.nextTurn()">🔄 Next Turn</button>
+        <button class="btn btn-outline btn-sm" onclick="App.navigate('menu')">← All Games</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="game-stage-header">
+        <div>
+          <h2 id="play-cat-title" class="gold-gradient-text" style="font-size:1.45rem;">New Year Trivia</h2>
+          <p id="play-cat-rule" style="font-size:0.86rem;color:var(--silver-soft);">Select the correct answer before time runs out!</p>
+          <button class="btn btn-outline btn-sm" style="margin-top:9px;" onclick="App.openGameGuide()">📘 How to Play This Game</button>
+        </div>
+
+        <!-- Timer Controls -->
+        <div class="timer-box">
+          <span style="font-size:1.2rem;">⏱️</span>
+          <div class="timer-display" id="timer-display">30s</div>
+          <button class="btn btn-outline btn-sm" id="timer-toggle-btn" onclick="App.toggleTimer()">Pause</button>
+          <button class="btn btn-outline btn-sm" onclick="App.resetTimer()">Reset</button>
+        </div>
+      </div>
+
+      <!-- Prompt Stage -->
+      <div class="prompt-card" id="prompt-stage"></div>
+
+      <!-- Answer Reveal Section -->
+      <div class="answer-box" id="answer-box">
+        <div class="answer-heading">Official Answer &amp; Host Notes</div>
+        <div class="answer-main" id="answer-main-text"></div>
+        <div class="answer-note" id="answer-note-text"></div>
+      </div>
+
+      <!-- Primary Host Action Bar -->
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px;">
+        <button class="btn btn-royal" id="reveal-btn" onclick="App.revealAnswer()">👁️ Reveal Answer</button>
+        <button class="btn btn-outline" onclick="App.skipPrompt()">⏭️ Skip Prompt</button>
+        <button class="btn btn-gold" onclick="App.nextPrompt()">Next Sample Prompt →</button>
+      </div>
+
+      <!-- Award Points Bar -->
+      <div class="award-bar">
+        <span style="font-size:0.88rem;color:var(--silver-soft);font-weight:700;">Award Points to <strong id="award-target-name" style="color:var(--gold-light);">Player 1</strong>:</span>
+        <button class="btn btn-success btn-sm" id="award-std-btn" onclick="App.awardPoints(100)">+100 Pts (Correct)</button>
+        <button class="btn btn-gold btn-sm" id="award-bonus-btn" onclick="App.awardPoints(200)">+200 Pts (Bonus / Speed)</button>
+        <button class="btn btn-outline btn-sm" onclick="App.awardPoints(50)">+50 Pts (Partial)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 5: SCOREBOARD & SESSION SUMMARY -->
+  <section id="screen-scoreboard" class="screen">
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+        <div>
+          <h2 class="gold-gradient-text" style="font-size:1.65rem;">🏆 Live Party Scoreboard</h2>
+          <p style="color:var(--silver-soft);font-size:0.92rem;">Adjust scores manually if needed or crown the 2027 Party Champion.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="App.navigate('menu')">← Back to Games</button>
+          <button class="btn btn-gold" onclick="App.finishParty()">👑 Declare Final Winner</button>
+        </div>
+      </div>
+
+      <div id="scoreboard-list"></div>
+
+      <div style="margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <div style="font-size:0.9rem;color:var(--silver-soft);">
+          Rounds Scored: <strong id="summary-rounds" style="color:var(--white-pure);">0</strong> •
+          Demo Prompts Used: <strong id="summary-used" style="color:var(--white-pure);">0 / 10</strong>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="App.confirmFullRestart()">🔄 Reset Demo Session</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 6: FINAL WINNER CELEBRATION -->
+  <section id="screen-winner" class="screen">
+    <div class="panel hero-box">
+      <div class="hero-badge">🎊 OFFICIAL 2027 DEMO CHAMPION 🎊</div>
+      <div style="font-size:4.2rem;margin:8px 0;">👑</div>
+      <h2 id="winner-name" class="hero-title gold-gradient-text" style="font-size:clamp(2.2rem,6vw,3.8rem);">Player 1</h2>
+      <p id="winner-score-text" style="font-size:1.35rem;font-weight:800;color:var(--gold-light);margin-bottom:16px;">Final Score: 500 Points</p>
+      <p style="max-width:620px;margin:0 auto 24px;color:var(--silver-soft);font-size:1.05rem;">
+        Ready for all 12 party games and 373 questions &amp; challenges for your New Year's Eve celebration?
+      </p>
+
+      <div id="final-rankings" style="max-width:560px;margin:0 auto 26px;text-align:left;"></div>
+
+      <div class="hero-cta-group">
+        <a href="index.html" class="btn btn-gold btn-lg">🔓 Unlock Full 12-Game Bundle ($4.99) →</a>
+        <button class="btn btn-royal btn-lg" onclick="App.startMidnightCountdown()">🕛 Launch 2027 Countdown</button>
+        <button class="btn btn-outline btn-lg" onclick="App.confirmFullRestart()">🔄 Replay Demo</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MIDNIGHT COUNTDOWN OVERLAY -->
+<div id="countdown-overlay" class="countdown-overlay" role="dialog" aria-modal="true" aria-label="Midnight 2027 Countdown">
+  <div id="countdown-label" style="font-size:1.25rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light);font-weight:800;margin-bottom:12px;">
+    COUNTING DOWN TO 2027
+  </div>
+  <div id="countdown-number" class="countdown-num">10</div>
+  <div id="countdown-sub" style="font-size:1.2rem;color:var(--silver-soft);max-width:540px;margin:16px auto 28px;">
+    Gather around with family and friends!
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+    <button class="btn btn-gold" onclick="App.startMidnightCountdown()">🔁 Replay Countdown</button>
+    <button class="btn btn-outline" onclick="App.closeMidnightCountdown()">✕ Return to Party</button>
+  </div>
+</div>
+
+<!-- MODAL BACKDROP -->
+<div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target===this)App.closeModal()">
+  <div class="modal-card" id="modal-content"></div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/**
+ * NEW YEAR'S EVE PARTY GAMES 2027 — FREE INTERACTIVE DEMO EDITION
+ * - 2 Unlocked Sample Games (New Year Trivia & Word Scramble — 5 items each)
+ * - 10 Locked Preview Cards (All paid questions/prompts stripped from source)
+ * - Full Interactive Engine: Spin Wheel, Scoreboard, Sound Effects, Fullscreen & 2027 Countdown
+ */
+
+const GameDatabase = (() => {
+  const categories = [
+    {
+      id: "trivia",
+      name: "New Year Trivia",
+      icon: "🌍",
+      unlocked: true,
+      fullCount: 80,
+      rule: "Choose the correct answer from four choices. +100 pts (+200 with speed bonus).",
+      example: "Demo Sample: 5 of 80 questions unlocked free!",
+      type: "mcq"
+    },
+    {
+      id: "scramble",
+      name: "Word Scramble",
+      icon: "🔤",
+      unlocked: true,
+      fullCount: 40,
+      rule: "Unscramble the festive jumbled letters to reveal the hidden word!",
+      example: "Demo Sample: 5 of 40 word puzzles unlocked free!",
+      type: "scramble"
+    },
+    {
+      id: "wyr",
+      name: "Would You Rather?",
+      icon: "🤔",
+      unlocked: false,
+      fullCount: 35,
+      rule: "Read both imaginative choices aloud and debate! Award points for fun explanations.",
+      example: "Included in Full Bundle (35 Prompts)",
+      type: "discussion"
+    },
+    {
+      id: "charades",
+      name: "Party Charades",
+      icon: "🎭",
+      unlocked: false,
+      fullCount: 40,
+      rule: "Act out the prompt silently without speaking or making sounds while teammates guess!",
+      example: "Included in Full Bundle (40 Prompts)",
+      type: "action"
+    },
+    {
+      id: "quick",
+      name: "Quick Challenges",
+      icon: "⚡",
+      unlocked: false,
+      fullCount: 35,
+      rule: "Complete the rapid-fire verbal or creative challenge before the 30-second timer ends!",
+      example: "Included in Full Bundle (35 Challenges)",
+      type: "challenge"
+    },
+    {
+      id: "emoji",
+      name: "Emoji Quiz",
+      icon: "🧩",
+      unlocked: false,
+      fullCount: 40,
+      rule: "Decode the emoji sequence into a famous movie, phrase, object, or celebration!",
+      example: "Included in Full Bundle (40 Puzzles)",
+      type: "puzzle"
+    },
+    {
+      id: "guesswho",
+      name: "Guess Who?",
+      icon: "🕵️",
+      unlocked: false,
+      fullCount: 23,
+      rule: "Read the clues one by one and identify the famous fictional character or historical figure.",
+      example: "Included in Full Bundle (23 Mystery Clues)",
+      type: "puzzle"
+    },
+    {
+      id: "feud",
+      name: "Family Feud",
+      icon: "📊",
+      unlocked: false,
+      fullCount: 20,
+      rule: "Guess the top party-game survey answers! Tap each hidden slot to reveal points.",
+      example: "Included in Full Bundle (20 Survey Boards)",
+      type: "feud"
+    },
+    {
+      id: "predictions",
+      name: "2027 Predictions",
+      icon: "🔮",
+      unlocked: false,
+      fullCount: 15,
+      rule: "Share your funniest, boldest, or most creative prediction for 2027!",
+      example: "Included in Full Bundle (15 Prompts)",
+      type: "discussion"
+    },
+    {
+      id: "review",
+      name: "Year in Review",
+      icon: "📖",
+      unlocked: false,
+      fullCount: 15,
+      rule: "Reflect on favorite memories, achievements, and gratitude from the past year.",
+      example: "Included in Full Bundle (15 Prompts)",
+      type: "discussion"
+    },
+    {
+      id: "finish",
+      name: "Finish the Sentence",
+      icon: "✍️",
+      unlocked: false,
+      fullCount: 15,
+      rule: "Complete the prompt with the funniest or most creative ending you can imagine!",
+      example: "Included in Full Bundle (15 Prompts)",
+      type: "discussion"
+    },
+    {
+      id: "likely",
+      name: "Most Likely To...",
+      icon: "🌟",
+      unlocked: false,
+      fullCount: 15,
+      rule: "Everyone points to the player who best fits the prompt! Most votes wins the round.",
+      example: "Included in Full Bundle (15 Prompts)",
+      type: "discussion"
+    }
+  ];
+
+  // DEMO SAMPLE 1: NEW YEAR TRIVIA (5 Sample Questions Only)
+  const triviaSample = [
+    ["In Spain and several Latin American countries, what fruit do people traditionally eat 12 of at midnight?", ["Grapes", "Strawberries", "Cherries", "Mandarins"], 0, "Eating one grape per chime of the midnight clock is believed to bring 12 months of good luck."],
+    ["Which city is world-famous for its crystal Ball Drop in Times Square on New Year's Eve?", ["New York City", "Chicago", "Boston", "Los Angeles"], 0, "The Times Square Ball Drop first took place on December 31, 1907."],
+    ["What is the traditional Scottish New Year's Eve celebration called?", ["Hogmanay", "Beltane", "Samhain", "Caledonia"], 0, "Hogmanay is celebrated across Scotland with songs, fireworks, and 'first-footing' visits."],
+    ["Which famous song, whose title means 'Old Long Since', is traditionally sung at midnight on New Year's Eve?", ["Auld Lang Syne", "Greensleeves", "Danny Boy", "Loch Lomond"], 0, "Robert Burns wrote the lyrics in 1788 based on an older Scottish folk song."],
+    ["What number is 2027 in Roman numerals?", ["MMXXVII", "MMXXVI", "MMXVII", "MCMXXVII"], 0, "M=1000, M=1000, X=10, X=10, V=5, I=1, I=1 → 2027."]
+  ];
+
+  // DEMO SAMPLE 2: WORD SCRAMBLE (5 Sample Words Only)
+  const scrambleSample = [
+    ["MIDNIGHT", "When the clock strikes 12:00 AM", "Easy"],
+    ["CONFETTI", "Tiny colorful paper pieces tossed in celebration", "Easy"],
+    ["SPARKLER", "A handheld firework that emits bright sparks", "Easy"],
+    ["FIREWORKS", "Colorful explosions illuminating the night sky", "Medium"],
+    ["COUNTDOWN", "10, 9, 8, 7, 6, 5, 4, 3, 2, 1...", "Medium"]
+  ];
+
+  function makeScramble(word) {
+    const letters = word.split("");
+    for (let i = letters.length - 1; i > 0; i--) {
+      const j = (i * 7 + word.length * 3) % (i + 1);
+      [letters[i], letters[j]] = [letters[j], letters[i]];
+    }
+    let result = letters.join("");
+    if (result === word) {
+      result = word.slice(1) + word[0];
+    }
+    return result;
+  }
+
+  const items = [];
+  const seenTexts = new Set();
+
+  function registerItem(obj) {
+    const fingerprintData = {
+      category: obj.category || "",
+      prompt: obj.prompt || "",
+      scrambled: obj.scrambled || "",
+      answer: obj.answer || "",
+      options: obj.options || []
+    };
+    const norm = JSON.stringify(fingerprintData).toLowerCase().replace(/\s+/g, " ").trim();
+    if (seenTexts.has(norm)) return;
+    seenTexts.add(norm);
+    items.push(obj);
+  }
+
+  triviaSample.forEach((t, idx) => {
+    registerItem({
+      id: `trivia_${idx + 1}`,
+      category: "trivia",
+      type: "mcq",
+      difficulty: idx < 3 ? "Easy" : "Medium",
+      prompt: t[0],
+      options: t[1],
+      correctIndex: t[2],
+      answer: t[1][t[2]],
+      note: t[3]
+    });
+  });
+
+  scrambleSample.forEach((s, idx) => {
+    registerItem({
+      id: `scramble_${idx + 1}`,
+      category: "scramble",
+      type: "scramble",
+      difficulty: s[2] || "Standard",
+      prompt: "Unscramble this New Year & Celebration word:",
+      scrambled: makeScramble(s[0]),
+      answer: s[0],
+      note: `Hint: ${s[1]}`
+    });
+  });
+
+  return { categories, items };
+})();
+
+/**
+ * WEB AUDIO SOUND SYNTHESIZER (100% Embedded, Zero External Audio Files)
+ */
+const SoundFX = (() => {
+  let ctx = null;
+  let effectsEnabled = true;
+  let effectsVolume = 0.72;
+  let musicEnabled = false;
+  let musicVolume = 0.18;
+  let musicTimer = null;
+  let musicNodes = [];
+  let musicStep = 0;
+  const progression = [
+    [261.63, 329.63, 392.00], [220.00, 261.63, 329.63],
+    [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]
+  ];
+
+  function ensureContext() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!ctx) ctx = new AudioCtx();
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function playTone(freq, type = "sine", duration = 0.14, gainVal = 0.15, delay = 0) {
+    if (!effectsEnabled) return;
+    const audio = ensureContext(); if (!audio) return;
+    const now = audio.currentTime + delay;
+    const osc = audio.createOscillator(), gain = audio.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(Math.max(0.0001, gainVal * effectsVolume), now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    osc.connect(gain); gain.connect(audio.destination); osc.start(now); osc.stop(now + duration);
+  }
+  function stopMusicNodes() {
+    musicNodes.forEach(n => { try { n.stop(); } catch(e) {} }); musicNodes = [];
+  }
+  function playMusicChord() {
+    if (!musicEnabled) return;
+    const audio = ensureContext(); if (!audio) return;
+    stopMusicNodes();
+    const chord = progression[musicStep % progression.length]; musicStep++;
+    const now = audio.currentTime;
+    chord.forEach((freq, i) => {
+      const osc = audio.createOscillator(), gain = audio.createGain(), filter = audio.createBiquadFilter();
+      osc.type = i === 0 ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      filter.type = "lowpass"; filter.frequency.value = 900;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(musicVolume * (i === 0 ? 0.30 : 0.16), now + 1.1);
+      gain.gain.setValueAtTime(musicVolume * (i === 0 ? 0.30 : 0.16), now + 3.1);
+      gain.gain.linearRampToValueAtTime(0.0001, now + 4.2);
+      osc.connect(filter); filter.connect(gain); gain.connect(audio.destination);
+      osc.start(now); osc.stop(now + 4.25); musicNodes.push(osc);
+    });
+  }
+  function startMusic() {
+    ensureContext(); musicEnabled = true; clearInterval(musicTimer); playMusicChord();
+    musicTimer = setInterval(playMusicChord, 4200);
+  }
+  function stopMusic() {
+    musicEnabled = false; clearInterval(musicTimer); musicTimer = null; stopMusicNodes();
+  }
+  return {
+    isEnabled: () => effectsEnabled,
+    toggle: () => { effectsEnabled = !effectsEnabled; if (effectsEnabled) playTone(659.25,"triangle",.12,.12); return effectsEnabled; },
+    setEffectsVolume: v => { effectsVolume = Math.max(0, Math.min(1, Number(v))); },
+    getEffectsVolume: () => effectsVolume,
+    isMusicEnabled: () => musicEnabled,
+    toggleMusic: () => { if (musicEnabled) stopMusic(); else startMusic(); return musicEnabled; },
+    setMusicVolume: v => { musicVolume = Math.max(0, Math.min(.35, Number(v))); },
+    getMusicVolume: () => musicVolume,
+    click: () => playTone(440,"sine",.07,.07),
+    correct: () => { playTone(523.25,"triangle",.14,.16,0); playTone(659.25,"triangle",.14,.16,.09); playTone(783.99,"triangle",.24,.18,.18); },
+    wrong: () => { playTone(240,"sawtooth",.18,.10,0); playTone(190,"sawtooth",.24,.10,.14); },
+    tick: () => playTone(880,"sine",.07,.09),
+    timeUp: () => { playTone(659.25,"triangle",.16,.15,0); playTone(440,"triangle",.26,.15,.18); },
+    reveal: () => { playTone(587.33,"sine",.10,.10); playTone(783.99,"triangle",.18,.12,.08); },
+    celebrate: () => { [523.25,659.25,783.99,1046.5,1318.5,1046.5].forEach((n,i)=>playTone(n,"triangle",.24,.19,i*.10)); }
+  };
+})();
+
+/**
+ * PARTICLE FIREWORKS & CONFETTI CANVAS
+ */
+const CelebrationFX = (() => {
+  const canvas = document.getElementById("fx-canvas");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+  let ambientStars = [];
+  let reducedMotion = false;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    initStars();
+  }
+
+  function initStars() {
+    ambientStars = [];
+    const count = Math.min(70, Math.floor((canvas.width * canvas.height) / 18000));
+    for (let i = 0; i < count; i++) {
+      ambientStars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.5,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function burst(x, y, count = 45) {
+    if (reducedMotion) return;
+    const colors = ["#fde047", "#eab308", "#ffffff", "#60a5fa", "#34d399", "#f472b6"];
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+      const speed = Math.random() * 5.5 + 2;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.5,
+        life: 1,
+        decay: Math.random() * 0.018 + 0.012,
+        color: colors[i % colors.length],
+        size: Math.random() * 4 + 2
+      });
+    }
+  }
+
+  function fireworksShow() {
+    if (reducedMotion) return;
+    for (let i = 0; i < 6; i++) {
+      setTimeout(() => {
+        burst(
+          canvas.width * (0.18 + Math.random() * 0.64),
+          canvas.height * (0.18 + Math.random() * 0.42),
+          55
+        );
+      }, i * 320);
+    }
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const now = Date.now() * 0.002;
+    ambientStars.forEach(s => {
+      const alpha = reducedMotion ? 0.4 : 0.25 + 0.45 * Math.abs(Math.sin(now + s.phase));
+      ctx.fillStyle = `rgba(254, 240, 138, ${alpha})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.08;
+      p.life -= p.decay;
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  requestAnimationFrame(loop);
+
+  return {
+    burst,
+    fireworksShow,
+    setReducedMotion: (val) => {
+      reducedMotion = val;
+      document.body.classList.toggle("reduced-motion", val);
+    },
+    isReducedMotion: () => reducedMotion
+  };
+})();
+
+/**
+ * MAIN DEMO APPLICATION STATE & ENGINE
+ */
+const App = (() => {
+  const state = {
+    playMode: "individual",
+    teams: [
+      { id: "team_1", name: "Golden Stars", score: 0 },
+      { id: "team_2", name: "Midnight Royals", score: 0 }
+    ],
+    players: [
+      { id: "p_1", name: "Player 1", score: 0, teamId: "team_1" },
+      { id: "p_2", name: "Player 2", score: 0, teamId: "team_2" }
+    ],
+    turnIndex: 0,
+    defaultTimerSec: 30,
+    disabledCategories: new Set(),
+    usedItemIds: new Set(),
+    categoryQueues: {},
+    currentCategory: null,
+    currentItem: null,
+    isBonusRound: false,
+    answerRevealed: false,
+    mcqAnswered: false,
+    pointsAwardedForCurrent: false,
+    roundsScored: 0,
+    timerRemaining: 30,
+    timerRunning: false,
+    timerInterval: null,
+    countdownInterval: null
+  };
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function initCategoryQueues() {
+    GameDatabase.categories.forEach(cat => {
+      if (!cat.unlocked) return;
+      const catItems = GameDatabase.items.filter(item => item.category === cat.id);
+      state.categoryQueues[cat.id] = shuffleArray(catItems.map(i => i.id));
+    });
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._hideTimer);
+    el._hideTimer = setTimeout(() => el.classList.remove("show"), 2800);
+  }
+
+  function navigate(screenId) {
+    SoundFX.click();
+    stopTimer();
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    const target = document.getElementById(`screen-${screenId}`);
+    if (target) target.classList.add("active");
+
+    if (screenId === "setup") renderSetup();
+    if (screenId === "menu") renderMenu();
+    if (screenId === "scoreboard") renderScoreboard();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function getActiveTurnEntities() {
+    if (state.playMode === "team" && state.teams.length > 0) {
+      return state.teams;
+    }
+    return state.players;
+  }
+
+  function getCurrentEntity() {
+    const list = getActiveTurnEntities();
+    if (!list.length) return { name: "Player 1", score: 0 };
+    return list[state.turnIndex % list.length];
+  }
+
+  function nextTurn() {
+    SoundFX.click();
+    const list = getActiveTurnEntities();
+    state.turnIndex = (state.turnIndex + 1) % Math.max(1, list.length);
+    updateStatusStrips();
+    showToast(`Turn rotated to: ${getCurrentEntity().name}`);
+  }
+
+  function updateStatusStrips() {
+    const active = getCurrentEntity();
+    const entities = getActiveTurnEntities().slice().sort((a, b) => b.score - a.score);
+    const leaderText = entities.length
+      ? `${entities[0].name} (${entities[0].score} pts)`
+      : "0 pts";
+
+    const turnEl = document.getElementById("strip-turn");
+    const leaderEl = document.getElementById("strip-leader");
+    const progEl = document.getElementById("strip-progress");
+    const playTurnEl = document.getElementById("play-turn-display");
+    const awardTargetEl = document.getElementById("award-target-name");
+
+    if (turnEl) turnEl.textContent = active.name;
+    if (leaderEl) leaderEl.textContent = leaderText;
+    if (progEl) progEl.textContent = `${state.usedItemIds.size} / ${GameDatabase.items.length}`;
+    if (playTurnEl) playTurnEl.textContent = active.name;
+    if (awardTargetEl) awardTargetEl.textContent = active.name;
+  }
+
+  // Player & Team Setup
+  function setPlayMode(mode) {
+    SoundFX.click();
+    state.playMode = mode;
+    state.turnIndex = 0;
+    renderSetup();
+  }
+
+  function addTeam() {
+    const input = document.getElementById("new-team-input");
+    const name = input.value.trim();
+    if (!name) return showToast("Please enter a team name.");
+    if (state.teams.length >= 6) return showToast("Maximum 6 teams supported.");
+    state.teams.push({ id: "team_" + Date.now(), name, score: 0 });
+    input.value = "";
+    SoundFX.click();
+    renderSetup();
+  }
+
+  function removeTeam(teamId) {
+    if (state.teams.length <= 2) return showToast("At least 2 teams are required in Team Mode.");
+    state.teams = state.teams.filter(t => t.id !== teamId);
+    state.players.forEach(p => {
+      if (p.teamId === teamId) p.teamId = state.teams[0].id;
+    });
+    SoundFX.click();
+    renderSetup();
+  }
+
+  function addPlayer() {
+    const input = document.getElementById("new-player-input");
+    const name = input.value.trim();
+    if (!name) return showToast("Please enter a player name.");
+    if (state.players.length >= 12) return showToast("Maximum 12 players allowed.");
+    const defaultTeamId = state.teams[state.players.length % state.teams.length]?.id || "team_1";
+    state.players.push({
+      id: "p_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+      name,
+      score: 0,
+      teamId: defaultTeamId
+    });
+    input.value = "";
+    SoundFX.click();
+    renderSetup();
+  }
+
+  function removePlayer(id) {
+    if (state.players.length <= 2) return showToast("At least 2 players are needed for party play.");
+    state.players = state.players.filter(p => p.id !== id);
+    SoundFX.click();
+    renderSetup();
+  }
+
+  function updatePlayerName(id, newName) {
+    const p = state.players.find(pl => pl.id === id);
+    if (p && newName.trim()) p.name = newName.trim();
+  }
+
+  function assignPlayerTeam(playerId, teamId) {
+    const p = state.players.find(pl => pl.id === playerId);
+    if (p) p.teamId = teamId;
+  }
+
+  function setDefaultTimer(sec) {
+    SoundFX.click();
+    state.defaultTimerSec = sec;
+    document.querySelectorAll(".timer-opt").forEach(btn => {
+      const isSelected = Number(btn.dataset.sec) === sec;
+      btn.className = `btn ${isSelected ? "btn-gold" : "btn-outline"} btn-sm timer-opt`;
+    });
+    showToast(sec === 0 ? "Timer disabled (Untimed Mode)" : `Default round timer set to ${sec}s`);
+  }
+
+  function renderSetup() {
+    const indivBtn = document.getElementById("mode-indiv-btn");
+    const teamBtn = document.getElementById("mode-team-btn");
+    const teamBox = document.getElementById("team-editor-box");
+
+    indivBtn.className = state.playMode === "individual" ? "btn btn-gold" : "btn btn-outline";
+    teamBtn.className = state.playMode === "team" ? "btn btn-gold" : "btn btn-outline";
+    teamBox.style.display = state.playMode === "team" ? "block" : "none";
+
+    const teamList = document.getElementById("team-list");
+    teamList.innerHTML = state.teams.map(t => `
+      <span class="pill" style="display:inline-flex;align-items:center;gap:6px;">
+        🛡️ ${escapeHtml(t.name)}
+        ${state.teams.length > 2 ? `<button onclick="App.removeTeam('${t.id}')" style="background:none;border:none;color:#fca5a5;cursor:pointer;font-weight:bold;">✕</button>` : ""}
+      </span>
+    `).join("");
+
+    document.getElementById("player-count").textContent = state.players.length;
+    const playerList = document.getElementById("player-list");
+    playerList.innerHTML = state.players.map((p, idx) => `
+      <div class="player-item">
+        <span style="color:var(--gold-primary);font-weight:800;">#${idx + 1}</span>
+        <input type="text" value="${escapeHtml(p.name)}" aria-label="Player ${idx + 1} name"
+          onchange="App.updatePlayerName('${p.id}', this.value)" style="padding:6px 10px;min-height:36px;">
+        ${state.playMode === "team" ? `
+          <select aria-label="Select team" onchange="App.assignPlayerTeam('${p.id}', this.value)" style="max-width:140px;padding:6px 8px;min-height:36px;">
+            ${state.teams.map(t => `<option value="${t.id}" ${p.teamId === t.id ? "selected" : ""}>${escapeHtml(t.name)}</option>`).join("")}
+          </select>
+        ` : ""}
+        <button class="btn btn-danger btn-sm" onclick="App.removePlayer('${p.id}')" aria-label="Remove player">✕</button>
+      </div>
+    `).join("");
+  }
+
+  // Main Menu Rendering (2 Unlocked + 10 Visually Locked)
+  function getRemainingCount(catId) {
+    const queue = state.categoryQueues[catId] || [];
+    return queue.filter(id => !state.usedItemIds.has(id)).length;
+  }
+
+  function renderMenu() {
+    updateStatusStrips();
+    const grid = document.getElementById("category-grid");
+    grid.innerHTML = GameDatabase.categories.map(cat => {
+      if (!cat.unlocked) {
+        return `
+          <div class="cat-card locked-demo" onclick="App.openLockedModal('${cat.id}')" role="button" tabindex="0" aria-label="${escapeHtml(cat.name)} - Full Bundle Feature">
+            <div class="cat-header">
+              <div class="cat-icon">${cat.icon}</div>
+              <span class="cat-badge locked">🔒 Full Bundle</span>
+            </div>
+            <div>
+              <div class="cat-title">🔒 ${escapeHtml(cat.name)}</div>
+              <div class="cat-desc">${escapeHtml(cat.rule)}</div>
+            </div>
+            <div style="font-size:0.78rem;color:var(--gold-light);border-top:1px solid rgba(255,255,255,0.08);padding-top:8px;">
+              ${escapeHtml(cat.example)} • Tap to Unlock
+            </div>
+          </div>
+        `;
+      }
+
+      const total = GameDatabase.items.filter(i => i.category === cat.id).length;
+      const rem = getRemainingCount(cat.id);
+      const isDisabled = state.disabledCategories.has(cat.id);
+      const isDone = rem === 0;
+
+      return `
+        <div class="cat-card unlocked-demo ${isDone || isDisabled ? "exhausted" : ""}" onclick="App.selectCategory('${cat.id}')" role="button" tabindex="0">
+          <div class="cat-header">
+            <div class="cat-icon">${cat.icon}</div>
+            <span class="cat-badge ${isDone ? "done" : ""}">
+              ${isDisabled ? "Disabled" : isDone ? "Demo Done!" : `FREE SAMPLE (${rem}/${total})`}
+            </span>
+          </div>
+          <div>
+            <div class="cat-title">${escapeHtml(cat.name)}</div>
+            <div class="cat-desc">${escapeHtml(cat.rule)}</div>
+          </div>
+          <div style="font-size:0.78rem;color:var(--gold-light);border-top:1px solid rgba(255,255,255,0.08);padding-top:8px;">
+            ${escapeHtml(cat.example)}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // Locked Game Upgrade Modal
+  function openLockedModal(catId) {
+    SoundFX.click();
+    const cat = GameDatabase.categories.find(c => c.id === catId);
+    const catTitle = cat ? `${cat.icon} ${escapeHtml(cat.name)}` : "Full Bundle Game";
+    openModal(`
+      <div style="text-align:center;padding:8px 4px;">
+        <div style="font-size:3.2rem;margin-bottom:8px;">🔒</div>
+        <div class="hero-badge" style="margin-bottom:10px;">${catTitle}</div>
+        <h3 class="gold-gradient-text" style="font-size:1.65rem;margin-bottom:12px;">🔒 Full Bundle Feature</h3>
+        <p style="color:var(--white-pure);font-size:1.05rem;line-height:1.6;max-width:480px;margin:0 auto 22px;">
+          This game is included in the Full New Year's Eve 2027 Party Bundle (12 Games • 373 Questions &amp; Challenges).
+        </p>
+        <div style="display:flex;flex-direction:column;gap:10px;align-items:center;">
+          <a href="index.html" class="btn btn-gold btn-lg" style="width:100%;max-width:360px;">Get Full Access — $4.99 →</a>
+          <button class="btn btn-outline btn-sm" onclick="App.closeModal()">Continue Testing Free Demo</button>
+        </div>
+      </div>
+    `);
+  }
+
+  // Select Unlocked Category & Draw Item
+  function selectCategory(catId, forceBonus = false) {
+    const cat = GameDatabase.categories.find(c => c.id === catId);
+    if (!cat || !cat.unlocked) {
+      openLockedModal(catId);
+      return;
+    }
+
+    SoundFX.click();
+    if (state.disabledCategories.has(catId)) {
+      return showToast("This sample game is disabled in Settings.");
+    }
+
+    const rem = getRemainingCount(catId);
+    if (rem === 0) {
+      openCategoryExhaustedModal(catId);
+      return;
+    }
+
+    state.currentCategory = catId;
+    state.isBonusRound = forceBonus || (Math.random() < 0.18);
+    drawNextItemForCurrentCategory();
+    navigate("play");
+  }
+
+  function drawNextItemForCurrentCategory() {
+    const catId = state.currentCategory;
+    const queue = state.categoryQueues[catId] || [];
+    let nextId = null;
+
+    while (queue.length > 0) {
+      const candidate = queue.shift();
+      if (!state.usedItemIds.has(candidate)) {
+        nextId = candidate;
+        break;
+      }
+    }
+
+    if (!nextId) {
+      openCategoryExhaustedModal(catId);
+      return false;
+    }
+
+    state.usedItemIds.add(nextId);
+    state.currentItem = GameDatabase.items.find(i => i.id === nextId);
+    state.answerRevealed = false;
+    state.mcqAnswered = false;
+    state.pointsAwardedForCurrent = false;
+    renderGameplay();
+    startTimer();
+    return true;
+  }
+
+  function openCategoryExhaustedModal(catId) {
+    const cat = GameDatabase.categories.find(c => c.id === catId);
+    openModal(`
+      <div style="text-align:center;">
+        <div style="font-size:3rem;margin-bottom:8px;">🎉</div>
+        <h3 class="gold-gradient-text" style="font-size:1.5rem;margin-bottom:8px;">${escapeHtml(cat.name)} Demo Sample Completed!</h3>
+        <p style="color:var(--silver-soft);margin-bottom:20px;">
+          You've played all 5 free sample prompts in <strong>${escapeHtml(cat.name)}</strong>! Unlock the full bundle for all <strong>${cat.fullCount} prompts</strong> in this game plus 11 other party games.
+        </p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <a href="index.html" class="btn btn-gold">🔓 Unlock All 12 Games ($4.99) →</a>
+          <button class="btn btn-royal" onclick="App.resetCategoryPool('${catId}')">🔄 Replay 5 Samples</button>
+          <button class="btn btn-outline" onclick="App.closeModal();App.navigate('menu')">🎮 Demo Hub</button>
+        </div>
+      </div>
+    `);
+  }
+
+  function resetCategoryPool(catId) {
+    const catItems = GameDatabase.items.filter(i => i.category === catId);
+    catItems.forEach(i => state.usedItemIds.delete(i.id));
+    state.categoryQueues[catId] = shuffleArray(catItems.map(i => i.id));
+    closeModal();
+    showToast("Sample prompts reshuffled!");
+    selectCategory(catId);
+  }
+
+  // Gameplay Rendering
+  function renderGameplay() {
+    const cat = GameDatabase.categories.find(c => c.id === state.currentCategory);
+    const item = state.currentItem;
+    if (!cat || !item) return;
+
+    const totalInCat = GameDatabase.items.filter(i => i.category === cat.id).length;
+    const remInCat = getRemainingCount(cat.id);
+    const currentNum = totalInCat - remInCat;
+
+    updateStatusStrips();
+    document.getElementById("play-cat-title").textContent = `${cat.icon} ${cat.name} (Free Demo)`;
+    document.getElementById("play-cat-rule").textContent = cat.rule;
+    document.getElementById("play-remaining-display").textContent = `Sample ${currentNum} of ${totalInCat} (${remInCat} left)`;
+
+    const ansBox = document.getElementById("answer-box");
+    ansBox.classList.remove("visible");
+    document.getElementById("reveal-btn").style.display = "inline-flex";
+
+    const stdPts = state.isBonusRound ? 200 : 100;
+    const bonPts = state.isBonusRound ? 300 : 200;
+    const stdBtn = document.getElementById("award-std-btn");
+    const bonBtn = document.getElementById("award-bonus-btn");
+    stdBtn.disabled = false;
+    bonBtn.disabled = false;
+    stdBtn.textContent = `+${stdPts} Pts (Correct)`;
+    stdBtn.onclick = () => awardPoints(stdPts);
+    bonBtn.textContent = `+${bonPts} Pts (Bonus / Speed)`;
+    bonBtn.onclick = () => awardPoints(bonPts);
+
+    let stageHtml = `
+      <div class="prompt-meta">
+        <span class="tag">${escapeHtml(cat.name)}</span>
+        <span class="tag">Demo Sample ${currentNum} of ${totalInCat}</span>
+        <span class="tag">${escapeHtml(item.difficulty)}</span>
+        ${state.isBonusRound ? `<span class="tag tag-bonus">⭐ DOUBLE POINTS BONUS ROUND!</span>` : ""}
+      </div>
+    `;
+
+    if (item.type === "mcq") {
+      const letters = ["A", "B", "C", "D"];
+      stageHtml += `
+        <div class="prompt-text">${escapeHtml(item.prompt)}</div>
+        <div class="options-grid">
+          ${item.options.map((opt, idx) => `
+            <button class="option-btn" id="mcq-opt-${idx}" onclick="App.handleMcqChoice(${idx})">
+              <span class="option-letter">${letters[idx]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    } else if (item.type === "scramble") {
+      stageHtml += `
+        <div class="prompt-text">${escapeHtml(item.prompt)}</div>
+        <div class="scramble-tiles" aria-label="Scrambled letters">
+          ${item.scrambled.split("").map(ch => `<div class="tile">${ch}</div>`).join("")}
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn btn-outline btn-sm" id="hint-toggle-btn" onclick="App.toggleInlineHint()">💡 Show Hint</button>
+          <div id="inline-hint-box" style="display:none;margin-top:10px;color:var(--gold-light);font-weight:700;font-size:0.98rem;">
+            ${escapeHtml(item.note)} (${item.answer.length} letters)
+          </div>
+        </div>
+        <div class="input-row" style="max-width:440px;margin:16px auto 0;">
+          <input type="text" id="text-guess-input" placeholder="Type unscrambled word..." onkeydown="if(event.key==='Enter')App.checkTextGuess()">
+          <button class="btn btn-royal" onclick="App.checkTextGuess()">Check</button>
+        </div>
+        <div id="guess-feedback" style="margin-top:8px;font-weight:800;min-height:22px;"></div>
+      `;
+    }
+
+    document.getElementById("prompt-stage").innerHTML = stageHtml;
+  }
+
+  function toggleInlineHint() {
+    SoundFX.click();
+    const box = document.getElementById("inline-hint-box");
+    const btn = document.getElementById("hint-toggle-btn");
+    if (!box || !btn) return;
+    const showing = box.style.display === "block";
+    box.style.display = showing ? "none" : "block";
+    btn.textContent = showing ? "💡 Show Hint" : "🙈 Hide Hint";
+  }
+
+  function checkTextGuess() {
+    const input = document.getElementById("text-guess-input");
+    const feedback = document.getElementById("guess-feedback");
+    if (!input || !feedback || !state.currentItem) return;
+
+    const normalize = (str) => str.trim().toLowerCase().replace(/\s+/g, " ").replace(/[^a-z0-9 ]/g, "");
+    const userGuess = normalize(input.value);
+    const target = normalize(state.currentItem.answer);
+
+    if (!userGuess) {
+      showToast("Enter a guess first or tap Reveal Answer!");
+      return;
+    }
+
+    if (userGuess === target) {
+      SoundFX.correct();
+      CelebrationFX.burst(window.innerWidth * 0.5, window.innerHeight * 0.32, 32);
+      CelebrationFX.burst(window.innerWidth * 0.5, window.innerHeight * 0.4, 35);
+      feedback.style.color = "#6ee7b7";
+      feedback.textContent = `🎉 Spot on! "${state.currentItem.answer}" is correct!`;
+      revealAnswer();
+    } else {
+      SoundFX.wrong();
+      feedback.style.color = "#fca5a5";
+      feedback.textContent = "Not quite — try again or tap Reveal Answer!";
+    }
+  }
+
+  function handleMcqChoice(idx) {
+    if (state.mcqAnswered) return;
+    state.mcqAnswered = true;
+    stopTimer();
+    const item = state.currentItem;
+    const isCorrect = idx === item.correctIndex;
+
+    item.options.forEach((_, oIdx) => {
+      const btn = document.getElementById(`mcq-opt-${oIdx}`);
+      if (!btn) return;
+      btn.disabled = true;
+      if (oIdx === item.correctIndex) btn.classList.add("correct");
+      else if (oIdx === idx && !isCorrect) btn.classList.add("wrong");
+    });
+
+    if (isCorrect) {
+      SoundFX.correct();
+      CelebrationFX.burst(window.innerWidth * 0.5, window.innerHeight * 0.32, 32);
+      CelebrationFX.burst(window.innerWidth * 0.5, window.innerHeight * 0.4, 35);
+      showToast("Correct Answer!");
+    } else {
+      SoundFX.wrong();
+      showToast(`Good try! The answer was: ${item.answer}`);
+    }
+    revealAnswer();
+  }
+
+  function revealAnswer() {
+    if (state.answerRevealed) return;
+    state.answerRevealed = true;
+    stopTimer();
+    if (!state.mcqAnswered) SoundFX.reveal();
+
+    const item = state.currentItem;
+    if (item.type === "mcq" && !state.mcqAnswered) {
+      const btn = document.getElementById(`mcq-opt-${item.correctIndex}`);
+      if (btn) btn.classList.add("correct");
+    }
+
+    document.getElementById("answer-main-text").textContent = item.answer;
+    document.getElementById("answer-note-text").textContent = item.note || "";
+    document.getElementById("answer-box").classList.add("visible");
+  }
+
+  function awardPoints(pts) {
+    if (state.pointsAwardedForCurrent) {
+      return showToast("Points were already awarded for this prompt!");
+    }
+    state.pointsAwardedForCurrent = true;
+    SoundFX.correct();
+    const active = getCurrentEntity();
+    active.score += pts;
+    state.roundsScored += 1;
+
+    CelebrationFX.burst(window.innerWidth * 0.5, window.innerHeight * 0.45, 30);
+    showToast(`+${pts} points awarded to ${active.name}!`);
+
+    const list = getActiveTurnEntities();
+    state.turnIndex = (state.turnIndex + 1) % Math.max(1, list.length);
+    nextPrompt();
+  }
+
+  function skipPrompt() {
+    SoundFX.click();
+    showToast("Prompt skipped.");
+    nextPrompt();
+  }
+
+  function nextPrompt() {
+    stopTimer();
+    const ok = drawNextItemForCurrentCategory();
+    if (!ok) {
+      navigate("menu");
+    }
+  }
+
+  // Timer Management
+  function startTimer() {
+    stopTimer();
+    const display = document.getElementById("timer-display");
+    const toggleBtn = document.getElementById("timer-toggle-btn");
+
+    if (state.defaultTimerSec <= 0) {
+      display.textContent = "∞";
+      display.classList.remove("urgent");
+      toggleBtn.style.display = "none";
+      return;
+    }
+
+    toggleBtn.style.display = "inline-flex";
+    toggleBtn.textContent = "Pause";
+    state.timerRemaining = state.defaultTimerSec;
+    state.timerRunning = true;
+    updateTimerUI();
+
+    state.timerInterval = setInterval(() => {
+      if (!state.timerRunning) return;
+      state.timerRemaining -= 1;
+      updateTimerUI();
+      if (state.timerRemaining <= 5 && state.timerRemaining > 0) {
+        SoundFX.tick();
+      }
+      if (state.timerRemaining <= 0) {
+        stopTimer();
+        SoundFX.timeUp();
+        CelebrationFX.burst(window.innerWidth * 0.5, window.innerHeight * 0.35, 24);
+        showToast("⏰ Time's up!");
+      }
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (state.timerInterval) {
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+    }
+    state.timerRunning = false;
+  }
+
+  function toggleTimer() {
+    if (state.defaultTimerSec <= 0) return;
+    SoundFX.click();
+    state.timerRunning = !state.timerRunning;
+    document.getElementById("timer-toggle-btn").textContent = state.timerRunning ? "Pause" : "Resume";
+  }
+
+  function resetTimer() {
+    SoundFX.click();
+    startTimer();
+  }
+
+  function updateTimerUI() {
+    const display = document.getElementById("timer-display");
+    display.textContent = `${Math.max(0, state.timerRemaining)}s`;
+    display.classList.toggle("urgent", state.timerRemaining > 0 && state.timerRemaining <= 5);
+  }
+
+  // Spin Category Wheel (Shows all 12 slices visually, lands on unlocked demo games)
+  function openWheelModal() {
+    SoundFX.click();
+    const available = GameDatabase.categories.filter(
+      c => c.unlocked && !state.disabledCategories.has(c.id) && getRemainingCount(c.id) > 0
+    );
+    if (!available.length) {
+      return showToast("All demo samples completed! Reset a category to spin again.");
+    }
+
+    openModal(`
+      <div class="wheel-wrapper">
+        <h3 class="gold-gradient-text" style="font-size:1.5rem;">🎡 2027 Party Category Wheel</h3>
+        <p style="color:var(--silver-soft);font-size:0.9rem;text-align:center;">
+          Preview all 12 party categories on the wheel! In this demo, spins land on our 2 unlocked sample games.
+        </p>
+        <div class="wheel-stage">
+          <div class="wheel-pointer"></div>
+          <canvas id="wheel-canvas" width="340" height="340"></canvas>
+        </div>
+        <div id="wheel-result-text" style="font-weight:800;color:var(--gold-light);min-height:24px;"></div>
+        <button class="btn btn-gold btn-lg" id="spin-wheel-btn">✨ SPIN THE WHEEL!</button>
+      </div>
+    `);
+
+    const allCats = GameDatabase.categories;
+    drawWheel(allCats, 0);
+    document.getElementById("spin-wheel-btn").onclick = () => spinWheel(allCats, available);
+  }
+
+  function drawWheel(cats, rotationRad) {
+    const canvas = document.getElementById("wheel-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    const radius = cx - 6;
+    const slice = (Math.PI * 2) / cats.length;
+    const palette = ["#1e3a8a", "#0f172a", "#1d4ed8", "#172554", "#2563eb", "#0b132b"];
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    cats.forEach((cat, i) => {
+      const start = rotationRad + i * slice;
+      const end = start + slice;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, radius, start, end);
+      ctx.closePath();
+      ctx.fillStyle = cat.unlocked ? "#1d4ed8" : palette[i % palette.length];
+      ctx.fill();
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(start + slice / 2);
+      ctx.textAlign = "right";
+      ctx.fillStyle = cat.unlocked ? "#fef9c3" : "#94a3b8";
+      ctx.font = "bold 12px sans-serif";
+      const label = cat.unlocked ? `${cat.icon} ${cat.name.slice(0, 14)}` : `🔒 ${cat.name.slice(0, 12)}`;
+      ctx.fillText(label, radius - 12, 4);
+      ctx.restore();
+    });
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+    ctx.fillStyle = "#eab308";
+    ctx.fill();
+    ctx.fillStyle = "#060b19";
+    ctx.font = "bold 12px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("2027", cx, cy + 4);
+  }
+
+  function spinWheel(allCats, availableUnlocked) {
+    const btn = document.getElementById("spin-wheel-btn");
+    if (btn) btn.disabled = true;
+    SoundFX.click();
+
+    const chosenCat = availableUnlocked[Math.floor(Math.random() * availableUnlocked.length)];
+    const chosenIdx = allCats.findIndex(c => c.id === chosenCat.id);
+    const slice = (Math.PI * 2) / allCats.length;
+    const targetAngle = -Math.PI / 2 - (chosenIdx + 0.5) * slice + Math.PI * 10;
+    const duration = CelebrationFX.isReducedMotion() ? 200 : 2600;
+    const startTime = performance.now();
+
+    function animateSpin(now) {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      const easeOut = 1 - Math.pow(1 - t, 3);
+      const currentRot = targetAngle * easeOut;
+      drawWheel(allCats, currentRot);
+
+      if (t < 1) {
+        requestAnimationFrame(animateSpin);
+      } else {
+        SoundFX.correct();
+        CelebrationFX.burst(window.innerWidth * 0.5, window.innerHeight * 0.32, 32);
+        document.getElementById("wheel-result-text").textContent = `Selected: ${chosenCat.icon} ${chosenCat.name}!`;
+        setTimeout(() => {
+          closeModal();
+          selectCategory(chosenCat.id, true);
+        }, 950);
+      }
+    }
+    requestAnimationFrame(animateSpin);
+  }
+
+  // Random Demo Challenge Button
+  function triggerRandomChallenge() {
+    SoundFX.click();
+    const available = GameDatabase.categories.filter(
+      c => c.unlocked && !state.disabledCategories.has(c.id) && getRemainingCount(c.id) > 0
+    );
+    if (!available.length) {
+      return showToast("All demo sample prompts have been played! Reset to replay.");
+    }
+    const randomCat = available[Math.floor(Math.random() * available.length)];
+    showToast(`Demo Sample: ${randomCat.name}!`);
+    selectCategory(randomCat.id, false);
+  }
+
+  // Midnight Countdown Experience
+  function startMidnightCountdown() {
+    SoundFX.click();
+    stopTimer();
+    clearInterval(state.countdownInterval);
+
+    const overlay = document.getElementById("countdown-overlay");
+    const numEl = document.getElementById("countdown-number");
+    const labelEl = document.getElementById("countdown-label");
+    const subEl = document.getElementById("countdown-sub");
+
+    overlay.classList.add("active");
+    let count = 10;
+    labelEl.textContent = "COUNTING DOWN TO 2027";
+    numEl.textContent = count;
+    subEl.textContent = "Get ready to cheer with family and friends!";
+    SoundFX.tick();
+
+    state.countdownInterval = setInterval(() => {
+      count -= 1;
+      if (count > 0) {
+        numEl.textContent = count;
+        SoundFX.tick();
+        if (count <= 3) CelebrationFX.burst(window.innerWidth * (0.25 + Math.random() * 0.5), window.innerHeight * 0.28, 18);
+      } else {
+        clearInterval(state.countdownInterval);
+        state.countdownInterval = null;
+        labelEl.textContent = "✨ WELCOME TO THE NEW YEAR ✨";
+        numEl.textContent = "HAPPY 2027!";
+        subEl.textContent = "Wishing everyone joy, health, laughter, and unforgettable adventures!";
+        SoundFX.celebrate();
+        CelebrationFX.fireworksShow();
+      }
+    }, 1000);
+  }
+
+  function closeMidnightCountdown() {
+    SoundFX.click();
+    clearInterval(state.countdownInterval);
+    state.countdownInterval = null;
+    document.getElementById("countdown-overlay").classList.remove("active");
+  }
+
+  // Scoreboard & Winner Screen
+  function renderScoreboard() {
+    const entities = getActiveTurnEntities().slice().sort((a, b) => b.score - a.score);
+    document.getElementById("summary-rounds").textContent = state.roundsScored;
+    document.getElementById("summary-used").textContent = `${state.usedItemIds.size} / ${GameDatabase.items.length}`;
+
+    const listEl = document.getElementById("scoreboard-list");
+    listEl.innerHTML = entities.map((ent, idx) => `
+      <div class="leaderboard-row ${idx === 0 ? "first" : ""}">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:1.3rem;font-weight:900;color:var(--gold-primary);">#${idx + 1}</span>
+          <div>
+            <div style="font-weight:800;font-size:1.1rem;">${escapeHtml(ent.name)}</div>
+            <div style="font-size:0.8rem;color:var(--silver-soft);">${state.playMode === "team" ? "Team" : "Player"}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="App.adjustScore('${ent.id}', -50)">-50</button>
+          <span style="font-weight:900;font-size:1.25rem;color:var(--gold-light);min-width:85px;text-align:center;">${ent.score} pts</span>
+          <button class="btn btn-outline btn-sm" onclick="App.adjustScore('${ent.id}', 50)">+50</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function adjustScore(id, delta) {
+    SoundFX.click();
+    const list = getActiveTurnEntities();
+    const item = list.find(e => e.id === id);
+    if (item) {
+      item.score = Math.max(0, item.score + delta);
+      renderScoreboard();
+      updateStatusStrips();
+    }
+  }
+
+  function finishParty() {
+    SoundFX.celebrate();
+    CelebrationFX.fireworksShow();
+    const entities = getActiveTurnEntities().slice().sort((a, b) => b.score - a.score);
+    const topScore = entities[0]?.score || 0;
+    const winners = entities.filter(e => e.score === topScore);
+
+    document.getElementById("winner-name").textContent =
+      winners.length > 1 ? `Tie: ${winners.map(w => w.name).join(" & ")}` : (winners[0]?.name || "Everyone");
+    document.getElementById("winner-score-text").textContent = `Champion Score: ${topScore} Points`;
+
+    document.getElementById("final-rankings").innerHTML = entities.map((e, i) => `
+      <div class="leaderboard-row ${i === 0 ? "first" : ""}">
+        <span><strong>#${i + 1}</strong> ${escapeHtml(e.name)}</span>
+        <strong style="color:var(--gold-light);">${e.score} pts</strong>
+      </div>
+    `).join("");
+
+    navigate("winner");
+  }
+
+  function confirmFullRestart() {
+    openModal(`
+      <div style="text-align:center;">
+        <h3 class="gold-gradient-text" style="font-size:1.45rem;margin-bottom:10px;">🔄 Reset Demo Session?</h3>
+        <p style="color:var(--silver-soft);margin-bottom:20px;">
+          This will reset all scores to 0 and restore all 10 demo sample prompts to unplayed status. Player names will be kept.
+        </p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-danger" onclick="App.executeFullRestart()">Yes, Reset Demo</button>
+          <button class="btn btn-outline" onclick="App.closeModal()">Cancel</button>
+        </div>
+      </div>
+    `);
+  }
+
+  function executeFullRestart() {
+    SoundFX.click();
+    stopTimer();
+    state.players.forEach(p => p.score = 0);
+    state.teams.forEach(t => t.score = 0);
+    state.turnIndex = 0;
+    state.roundsScored = 0;
+    state.usedItemIds.clear();
+    initCategoryQueues();
+    closeModal();
+    showToast("Demo session reset!");
+    navigate("menu");
+  }
+
+  // Settings & Game Guide Modals
+  function openSettingsModal() {
+    SoundFX.click();
+    openModal(`
+      <div>
+        <h3 class="gold-gradient-text" style="font-size:1.5rem;margin-bottom:8px;">⚙️ Demo Experience Settings</h3>
+        <p class="music-note" style="margin-bottom:12px;">Sound is generated inside this file. No internet or external audio files are needed.</p>
+        <div class="settings-row"><div><strong>Sound Effects</strong><div class="music-note">Answers, timer, clicks and celebrations</div></div><button class="btn btn-outline btn-sm" onclick="App.toggleSound();App.openSettingsModal()">${SoundFX.isEnabled() ? "ON 🔊" : "OFF 🔇"}</button></div>
+        <div class="settings-row"><div><strong>Background Party Music</strong><div class="music-note">Original gentle instrumental synth loop</div></div><button class="btn btn-outline btn-sm" onclick="App.toggleMusic();App.openSettingsModal()">${SoundFX.isMusicEnabled() ? "ON 🎵" : "OFF 🎵"}</button></div>
+        <div class="settings-row"><label for="effects-volume"><strong>Effects Volume</strong></label><input id="effects-volume" type="range" min="0" max="1" step="0.05" value="${SoundFX.getEffectsVolume()}" oninput="App.setEffectsVolume(this.value)"></div>
+        <div class="settings-row"><label for="music-volume"><strong>Music Volume</strong></label><input id="music-volume" type="range" min="0" max="0.35" step="0.01" value="${SoundFX.getMusicVolume()}" oninput="App.setMusicVolume(this.value)"></div>
+        <div class="settings-row"><div><strong>Fullscreen Display</strong><div class="music-note">Expand the game for TV, projector or large monitor</div></div><button class="btn btn-outline btn-sm" onclick="App.toggleFullscreen()">⛶ Toggle</button></div>
+        <div class="settings-row"><div><strong>Reduced Motion</strong><div class="music-note">Reduce animated visual effects</div></div><button class="btn btn-outline btn-sm" onclick="App.toggleReducedMotion();App.openSettingsModal()">${CelebrationFX.isReducedMotion() ? "ON (Minimal)" : "OFF (Full Effects)"}</button></div>
+        <div style="text-align:right;margin-top:18px;"><button class="btn btn-gold" onclick="App.closeModal()">Done</button></div>
+      </div>
+    `);
+  }
+
+  function setEffectsVolume(value) { SoundFX.setEffectsVolume(value); }
+  function setMusicVolume(value) { SoundFX.setMusicVolume(value); }
+  function toggleMusic() {
+    const on = SoundFX.toggleMusic();
+    const btn = document.getElementById("music-toggle-btn");
+    if (btn) btn.textContent = on ? "🎵 Music: ON" : "🎵 Music: OFF";
+    if (on) showToast("Background party music is on.");
+    return on;
+  }
+
+  function toggleFullscreen() {
+    const root = document.documentElement;
+    if (!document.fullscreenElement) {
+      const request = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (request) Promise.resolve(request.call(root)).then(() => {}).catch(() => showToast("Fullscreen is not available in this browser."));
+      else showToast("Fullscreen is not supported by this browser.");
+    } else {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) exit.call(document);
+    }
+  }
+  document.addEventListener("fullscreenchange", () => {
+    document.body.classList.toggle("fullscreen-active", !!document.fullscreenElement);
+    const btn = document.getElementById("fullscreen-toggle-btn");
+    if (btn) btn.textContent = document.fullscreenElement ? "⤢ Exit Fullscreen" : "⛶ Fullscreen";
+  });
+
+  function toggleReducedMotion() {
+    SoundFX.click();
+    CelebrationFX.setReducedMotion(!CelebrationFX.isReducedMotion());
+  }
+
+  const GAME_GUIDES = {
+    trivia: { objective:"Answer general New Year and celebration trivia correctly.", steps:["Read the question and all four choices aloud.","Players take turns choosing A, B, C or D.","Use Reveal Answer to confirm the correct choice and read the fact.","Award points to the player or team that answered correctly."], scoring:"Use +100 for a correct answer or +200 for a speed/bonus answer. The host controls scoring.", timer:"Use the visible timer as a round limit; pause or reset when needed.", example:"Which city is famous for its New Year's Eve Ball Drop? Answer: New York City.", tip:"Ask players to lock in their answers before revealing the correct choice." },
+    scramble: { objective:"Rearrange the mixed-up letters to find the festive word.", steps:["Look at the scrambled letters displayed.","Rearrange every letter to form one word.","Type your guess in the answer box and tap Check, or say it aloud as a group.","Reveal Answer to check the solution."], scoring:"Award +100 for a correct word; use the bonus award for a fast solution.", timer:"Optional. Try 30 seconds per word.", example:"R W I E F O R K S → FIREWORKS.", tip:"Remind players to use every letter exactly once." }
+  };
+
+  function openGameGuide() {
+    const id = state.currentCategory;
+    const cat = GameDatabase.categories.find(c => c.id === id);
+    const g = GAME_GUIDES[id];
+    if (!cat || !g) return;
+    SoundFX.click();
+    openModal(`<div>
+      <div class="hero-badge">${cat.icon} GAME RULES</div>
+      <h3 class="gold-gradient-text" style="font-size:1.55rem;margin:10px 0 6px;">${escapeHtml(cat.name)}</h3>
+      <p style="color:var(--silver-soft);margin-bottom:12px;">${escapeHtml(cat.rule)}</p>
+      <div class="game-guide-grid">
+        <div class="game-guide-tile"><strong>🎯 Objective</strong>${escapeHtml(g.objective)}</div>
+        <div class="game-guide-tile"><strong>🕹️ How to Play</strong><ol style="padding-left:18px;">${g.steps.map(x=>`<li style="margin:4px 0;">${escapeHtml(x)}</li>`).join("")}</ol></div>
+        <div class="game-guide-tile"><strong>🏆 Scoring</strong>${escapeHtml(g.scoring)}</div>
+        <div class="game-guide-tile"><strong>⏱️ Timer</strong>${escapeHtml(g.timer)}</div>
+      </div>
+      <div class="game-guide-example"><strong style="color:var(--gold-light);">Example</strong><p>${escapeHtml(g.example)}</p></div>
+      <p style="color:var(--silver-soft);font-size:.9rem;margin-bottom:16px;"><strong style="color:var(--gold-light);">Host Tip:</strong> ${escapeHtml(g.tip)}</p>
+      <div style="text-align:right;"><button class="btn btn-gold" onclick="App.closeModal()">Got It — Let's Play!</button></div>
+    </div>`);
+  }
+
+  function openModal(html) {
+    document.getElementById("modal-content").innerHTML = html;
+    document.getElementById("modal-backdrop").classList.add("active");
+  }
+
+  function closeModal() {
+    document.getElementById("modal-backdrop").classList.remove("active");
+  }
+
+  function toggleSound() {
+    const isOn = SoundFX.toggle();
+    document.getElementById("sound-toggle-btn").textContent = isOn ? "🔊 Effects: ON" : "🔇 Effects: OFF";
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Initialize on load
+  initCategoryQueues();
+  updateStatusStrips();
+
+  return {
+    navigate,
+    setPlayMode,
+    addTeam,
+    removeTeam,
+    addPlayer,
+    removePlayer,
+    updatePlayerName,
+    assignPlayerTeam,
+    setDefaultTimer,
+    selectCategory,
+    openLockedModal,
+    resetCategoryPool,
+    handleMcqChoice,
+    toggleInlineHint,
+    checkTextGuess,
+    revealAnswer,
+    awardPoints,
+    skipPrompt,
+    nextPrompt,
+    nextTurn,
+    toggleTimer,
+    resetTimer,
+    openWheelModal,
+    triggerRandomChallenge,
+    startMidnightCountdown,
+    closeMidnightCountdown,
+    adjustScore,
+    finishParty,
+    confirmFullRestart,
+    executeFullRestart,
+    openSettingsModal,
+    toggleMusic,
+    toggleFullscreen,
+    setEffectsVolume,
+    setMusicVolume,
+    openGameGuide,
+    toggleReducedMotion,
+    closeModal,
+    toggleSound
+  };
+})();
+</script>
+</body>
+</html>
