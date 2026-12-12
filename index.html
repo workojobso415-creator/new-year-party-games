@@ -22,6 +22,15 @@
   <meta property="og:description" content="12 exciting party games. 373 questions & prompts. Instant digital download — play offline on any phone, tablet, or laptop." />
   <meta property="og:type" content="website" />
 
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6EFHYHVZ56"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6EFHYHVZ56');
+  </script>
+
   <!-- Google Fonts: Cinzel & Inter for Luxury Festive Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -402,9 +411,9 @@
           <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-silver sm:text-lg">
             Test our actual offline game interface right now on your phone, tablet, or computer — play 2 sample games for free!
           </p>
-
+          <!-- 3. Launch Free Live Demo CTA -->
           <div class="mt-8 flex justify-center">
-            <a href="demo.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 rounded-2xl border-2 border-gold bg-midnight/90 px-8 py-4 text-base font-extrabold uppercase tracking-wider text-goldLight shadow-[0_0_25px_rgba(216,180,90,0.3)] transition hover:-translate-y-0.5 hover:bg-gold hover:text-midnight hover:shadow-goldLg sm:text-lg">
+            <a href="demo.html" target="_blank" rel="noopener noreferrer" data-demo-link class="inline-flex items-center justify-center gap-2.5 rounded-2xl border-2 border-gold bg-midnight/90 px-8 py-4 text-base font-extrabold uppercase tracking-wider text-goldLight shadow-[0_0_25px_rgba(216,180,90,0.3)] transition hover:-translate-y-0.5 hover:bg-gold hover:text-midnight hover:shadow-goldLg sm:text-lg">
               <span>🎮 Launch Free Live Demo →</span>
             </a>
           </div>
@@ -1361,11 +1370,28 @@
         ? CONFIG.PAYPAL_LINK.trim()
         : '';
 
+      function trackGaEvent(eventName, params) {
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, params);
+          }
+        } catch (err) {
+          // Never block navigation or media interaction if analytics is unavailable
+        }
+      }
+
       paypalButtons.forEach((btn) => {
         if (paypalUrl) {
           btn.setAttribute('href', paypalUrl);
           btn.setAttribute('target', '_blank');
           btn.setAttribute('rel', 'noopener noreferrer');
+          btn.addEventListener('click', () => {
+            trackGaEvent('click_buy_paypal', {
+              event_category: 'conversion',
+              value: 4.99,
+              currency: 'USD'
+            });
+          });
         } else {
           btn.removeAttribute('target');
           btn.setAttribute('href', '#');
@@ -1377,6 +1403,16 @@
             );
           });
         }
+      });
+
+      // Track Free Live Demo Button Clicks (non-blocking)
+      const demoButtons = document.querySelectorAll('a[href="demo.html"], [data-demo-link]');
+      demoButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          trackGaEvent('click_live_demo', {
+            event_category: 'engagement'
+          });
+        });
       });
 
       // 6. Bind Promotional Video Players to CONFIG.VIDEO_LINK
@@ -1423,6 +1459,34 @@
           container.innerHTML = embedMarkup;
         });
       }
+
+      // Track Walkthrough Video Interactions (click/play without interfering with playback)
+      videoContainers.forEach((container) => {
+        let videoTracked = false;
+        const recordVideoPlay = () => {
+          if (videoTracked) return;
+          videoTracked = true;
+          trackGaEvent('play_walkthrough_video', {
+            event_category: 'engagement'
+          });
+        };
+
+        container.addEventListener('click', recordVideoPlay);
+
+        const nativeVideo = container.querySelector('video');
+        if (nativeVideo) {
+          nativeVideo.addEventListener('play', recordVideoPlay);
+        }
+
+        const iframeEl = container.querySelector('iframe');
+        if (iframeEl) {
+          window.addEventListener('blur', () => {
+            if (document.activeElement === iframeEl) {
+              recordVideoPlay();
+            }
+          });
+        }
+      });
 
       // 7. Bind Contact Links to CONFIG.CONTACT_EMAIL
       const emailLinks = document.querySelectorAll('[data-email-link]');
