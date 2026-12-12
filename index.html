@@ -184,14 +184,14 @@
   <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
 
   <!-- ========================================================================
-       IMPROVEMENT 2: CLEAR SEASONAL TOP ANNOUNCEMENT BAR
+       SEASONAL TOP ANNOUNCEMENT BAR
        ======================================================================== -->
   <div id="announcement-bar" class="border-b border-gold/25 bg-gradient-to-r from-midnight via-royal to-midnight px-3 py-2 text-center text-xs font-semibold tracking-wide text-goldLight sm:text-sm">
     🎉 Ready for New Year's Eve 2027? Instant Digital Download — Play Offline in 60 Seconds.
   </div>
 
   <!-- ========================================================================
-       IMPROVEMENT 1: SINGLE CLEAN RESPONSIVE TOP NAVIGATION BAR
+       SINGLE CLEAN RESPONSIVE TOP NAVIGATION BAR
        ======================================================================== -->
   <header class="sticky top-0 z-40 border-b border-gold/20 bg-midnight/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
@@ -219,8 +219,8 @@
       <nav aria-label="Primary Navigation" class="hidden items-center gap-7 text-sm font-medium text-silver md:flex">
         <a href="#live-demo" class="transition hover:text-gold">Try Sample</a>
         <a href="#games" class="transition hover:text-gold">12 Games</a>
+        <a href="#comparison" class="transition hover:text-gold">Compare</a>
         <a href="#video-walkthrough" class="transition hover:text-gold">Walkthrough</a>
-        <a href="#how-it-works" class="transition hover:text-gold">How It Works</a>
         <a href="#faq" class="transition hover:text-gold">FAQ</a>
       </nav>
 
@@ -242,8 +242,8 @@
       <nav class="flex flex-col space-y-2 text-sm font-medium text-silver">
         <a href="#live-demo" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-royal hover:text-gold">Try a Live Sample Question</a>
         <a href="#games" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-royal hover:text-gold">12 Party Games</a>
+        <a href="#comparison" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-royal hover:text-gold">Digital vs. Printable PDFs</a>
         <a href="#video-walkthrough" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-royal hover:text-gold">See The Game In Action</a>
-        <a href="#how-it-works" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-royal hover:text-gold">How It Works</a>
         <a href="#faq" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-royal hover:text-gold">Frequently Asked Questions</a>
       </nav>
     </div>
@@ -251,22 +251,38 @@
 
   <main id="top">
     <!-- ======================================================================
-         SECTION 1 — HERO SECTION (IMPROVEMENTS 3, 4, 5)
+         SECTION 1 — HERO SECTION WITH LIVE COUNTDOWN, LAUNCH SCHEDULE & VALUE MATH
          ====================================================================== -->
-    <section class="hero-backdrop relative overflow-hidden pb-16 pt-10 sm:pb-24 sm:pt-14 lg:pt-18">
+    <section class="hero-backdrop relative overflow-hidden pb-16 pt-10 sm:pb-24 sm:pt-14 lg:pt-16">
       <div class="pointer-events-none absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-gold/10 blur-3xl"></div>
 
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <!-- Top Festive Badge -->
-        <div class="mb-5 flex justify-center">
-          <div class="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-royal/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold sm:text-sm">
-            <span>✨</span>
-            <span>Interactive Digital Celebration Bundle • Welcome 2027</span>
-            <span>✨</span>
+        <!-- 1. REAL-TIME NEW YEAR'S EVE 2027 COUNTDOWN TIMER -->
+        <div class="mx-auto mb-7 max-w-xl rounded-2xl border border-gold/40 bg-royal/90 px-4 py-3.5 text-center shadow-card backdrop-blur-md">
+          <p class="text-xs font-bold uppercase tracking-wider text-goldLight sm:text-sm">
+            ⏳ Countdown to New Year's Eve 2027 — Get Your Party Games Ready!
+          </p>
+          <div id="nye-countdown" class="mt-2.5 grid grid-cols-4 gap-2 sm:gap-3" role="timer" aria-live="off">
+            <div class="rounded-xl border border-gold/30 bg-midnight/90 px-2 py-2">
+              <span id="cd-days" class="block font-display text-xl font-extrabold text-gold sm:text-2xl">--</span>
+              <span class="block text-[10px] font-semibold uppercase tracking-widest text-silver">Days</span>
+            </div>
+            <div class="rounded-xl border border-gold/30 bg-midnight/90 px-2 py-2">
+              <span id="cd-hours" class="block font-display text-xl font-extrabold text-gold sm:text-2xl">--</span>
+              <span class="block text-[10px] font-semibold uppercase tracking-widest text-silver">Hours</span>
+            </div>
+            <div class="rounded-xl border border-gold/30 bg-midnight/90 px-2 py-2">
+              <span id="cd-minutes" class="block font-display text-xl font-extrabold text-gold sm:text-2xl">--</span>
+              <span class="block text-[10px] font-semibold uppercase tracking-widest text-silver">Minutes</span>
+            </div>
+            <div class="rounded-xl border border-gold/30 bg-midnight/90 px-2 py-2">
+              <span id="cd-seconds" class="block font-display text-xl font-extrabold text-gold sm:text-2xl">--</span>
+              <span class="block text-[10px] font-semibold uppercase tracking-widest text-silver">Seconds</span>
+            </div>
           </div>
         </div>
 
-        <!-- Main Headline & Simplified User-Benefit Subheadline (Improvement 4) -->
+        <!-- Main Headline & Clear User-Benefit Subheadline -->
         <div class="mx-auto max-w-4xl text-center">
           <h1 class="font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
             DON'T JUST COUNT DOWN TO <span class="gold-gradient-text">2027</span> — PLAY YOUR WAY INTO THE NEW YEAR!
@@ -275,31 +291,53 @@
             No App Store • No Printing • Works Offline on Any Phone, Tablet, or Laptop (Opens Like a Website)
           </p>
 
-          <!-- Transparent Pricing & Value Box in Hero (Improvement 3) -->
-          <div id="buy-now" class="mx-auto mt-8 max-w-xl rounded-3xl border border-gold/45 bg-gradient-to-b from-royal/95 to-midnight p-6 text-center shadow-card sm:p-8">
-            <div class="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-gold">
-              Complete Party Bundle
-            </div>
-            <div class="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">
-              <span class="gold-gradient-text">$4.99</span> — One-Time Payment
+          <!-- 2 & 3. TRANSPARENT INTRODUCTORY LAUNCH OFFER & REAL VALUE BREAKDOWN -->
+          <div id="buy-now" class="mx-auto mt-8 max-w-2xl rounded-3xl border border-gold/45 bg-gradient-to-b from-royal/95 to-midnight p-6 text-center shadow-card sm:p-8">
+            <div class="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/15 px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-goldLight">
+              <span>✨</span>
+              <span>Current Introductory Launch Price</span>
             </div>
 
-            <ul class="mx-auto mt-4 flex max-w-md flex-col items-center space-y-2 text-sm font-medium text-silver sm:text-base">
-              <li>• 12 Interactive Games (373 Questions &amp; Prompts)</li>
-              <li>• Instant Digital Download</li>
-              <li>• Play Offline Anytime (No Subscriptions)</li>
-            </ul>
+            <div class="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">
+              <span class="gold-gradient-text">$4.99</span> <span class="text-lg font-bold text-silver sm:text-xl">(One-Time Payment)</span>
+            </div>
+
+            <!-- Real Value Breakdown Badges ($0.42/Game & $0.013/Question) -->
+            <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div class="flex items-center justify-center gap-2 rounded-xl border border-gold/25 bg-midnight/90 px-3.5 py-2.5 text-xs font-semibold text-white sm:text-sm">
+                <span aria-hidden="true">🎯</span>
+                <span>Just <strong class="text-gold">$0.42 per game</strong> (12 Full Party Games)</span>
+              </div>
+              <div class="flex items-center justify-center gap-2 rounded-xl border border-gold/25 bg-midnight/90 px-3.5 py-2.5 text-xs font-semibold text-white sm:text-sm">
+                <span aria-hidden="true">💡</span>
+                <span>Only <strong class="text-gold">$0.013 per activity</strong> (373 Questions &amp; Challenges)</span>
+              </div>
+            </div>
+
+            <div class="mt-2.5 rounded-xl border border-gold/20 bg-midnight/75 px-3.5 py-2 text-xs font-semibold text-goldLight sm:text-sm">
+              ♾️ One-Time Payment • Instant Offline Download • No Subscriptions
+            </div>
+
+            <!-- Honest Price Schedule Note -->
+            <div class="mt-4 rounded-xl border border-gold/30 bg-gold/10 px-4 py-2.5 text-xs leading-relaxed text-silver sm:text-sm">
+              <strong class="text-goldLight">Introductory Launch Price: $4.99</strong> — One-Time Payment • Instant Digital Download
+            </div>
 
             <!-- Primary Hero PayPal Checkout Button -->
             <div class="mt-6 flex flex-col items-center">
-              <a href="https://www.paypal.com/ncp/payment/FHVFKXC784F8S" target="_blank" rel="noopener noreferrer" data-paypal-link class="gold-cta-btn pulse-gold inline-flex w-full items-center justify-center gap-3 rounded-2xl px-8 py-4 text-center text-base font-extrabold uppercase tracking-wider shadow-goldLg sm:text-lg">
-                <span>GET YOUR PARTY GAME BUNDLE — $4.99</span>
-                <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </a>
+              <div class="flex w-full flex-col items-center justify-center gap-3 sm:flex-row">
+                <a href="https://www.paypal.com/ncp/payment/FHVFKXC784F8S" target="_blank" rel="noopener noreferrer" data-paypal-link class="gold-cta-btn pulse-gold inline-flex w-full items-center justify-center gap-3 rounded-2xl px-7 py-4 text-center text-base font-extrabold uppercase tracking-wider shadow-goldLg sm:w-auto sm:text-lg">
+                  <span>GET YOUR PARTY GAME BUNDLE — $4.99</span>
+                  <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+                <a href="demo.html" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-gold/60 bg-midnight/85 px-6 py-4 text-center text-sm font-extrabold uppercase tracking-wider text-goldLight transition hover:-translate-y-0.5 hover:border-gold hover:bg-royal hover:shadow-gold sm:w-auto sm:text-base">
+                  <span>🎮 Try Free Live Demo</span>
+                </a>
+              </div>
 
-              <!-- Payment Clarity Badges: PayPal + Credit/Debit Cards (Improvement 5) -->
+              <!-- Payment Clarity Badges: PayPal + Credit/Debit Cards -->
               <div class="mt-4 flex flex-col items-center gap-2 text-xs text-silver">
                 <div class="flex flex-wrap items-center justify-center gap-2">
                   <!-- PayPal Badge -->
@@ -340,71 +378,35 @@
     </section>
 
     <!-- ======================================================================
-         IMPROVEMENT 6: INTERACTIVE "TRY 1 REAL SAMPLE QUESTION" MINI-DEMO
+         INTERACTIVE LIVE DEMO SHOWCASE CARD
          ====================================================================== -->
     <section id="live-demo" class="border-y border-gold/25 bg-royal/40 py-14 sm:py-20">
       <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <div class="text-center">
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-midnight px-4 py-1 text-xs font-bold uppercase tracking-widest text-gold">
-            <span>🎮</span>
-            <span>Interactive Preview</span>
+        <div class="relative overflow-hidden rounded-3xl border-2 border-gold/50 bg-gradient-to-b from-midnight via-royal/90 to-midnight p-8 text-center shadow-card sm:p-12">
+          <div class="pointer-events-none absolute -top-16 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-gold/15 blur-3xl"></div>
+
+          <!-- Glowing Game Controller Icon -->
+          <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl border border-gold/50 bg-midnight/90 text-4xl shadow-[0_0_30px_rgba(216,180,90,0.45)] animate-float">
+            🎮
+          </div>
+
+          <span class="mt-5 inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-midnight px-4 py-1 text-xs font-bold uppercase tracking-widest text-gold">
+            <span>✨</span>
+            <span>Interactive Live Demo</span>
           </span>
-          <h2 class="mt-3 font-display text-2xl font-extrabold text-white sm:text-3xl">
-            TRY A <span class="gold-gradient-text">LIVE SAMPLE QUESTION</span>
+
+          <h2 class="mt-4 font-display text-2xl font-extrabold leading-tight text-white sm:text-4xl">
+            Want to See How It Plays <span class="gold-gradient-text">Before Buying?</span>
           </h2>
-          <p class="mt-2 text-sm text-silver sm:text-base">
-            Tap an answer below to experience the instant feedback and celebration animations from the bundle.
+
+          <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-silver sm:text-lg">
+            Test our actual offline game interface right now on your phone, tablet, or computer — play 2 sample games for free!
           </p>
-        </div>
 
-        <!-- Sample Trivia Game Card -->
-        <div id="demo-card" class="relative mt-8 overflow-hidden rounded-3xl border-2 border-gold/45 bg-gradient-to-b from-midnight via-royal/80 to-midnight p-6 shadow-card sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold/20 pb-4">
-            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold">
-              <span>🌍</span> Game 01: New Year Trivia
-            </span>
-            <span class="rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-xs font-semibold text-goldLight">
-              +100 Points
-            </span>
-          </div>
-
-          <h3 class="mt-5 font-display text-lg font-bold leading-snug text-white sm:text-2xl">
-            In Spain, what lucky food is traditionally eaten—one for each chime of the clock at midnight on New Year's Eve?
-          </h3>
-
-          <div id="demo-options" class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <button type="button" data-answer="wrong" class="demo-option-btn flex items-center gap-3 rounded-xl border border-gold/30 bg-midnight/90 px-4 py-3.5 text-left text-sm font-semibold text-white transition hover:border-gold hover:bg-royal sm:text-base">
-              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-gold/40 bg-royal text-xs font-bold text-gold">A</span>
-              <span>12 Almonds</span>
-            </button>
-
-            <button type="button" data-answer="correct" class="demo-option-btn flex items-center gap-3 rounded-xl border border-gold/30 bg-midnight/90 px-4 py-3.5 text-left text-sm font-semibold text-white transition hover:border-gold hover:bg-royal sm:text-base">
-              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-gold/40 bg-royal text-xs font-bold text-gold">B</span>
-              <span>12 Grapes</span>
-            </button>
-
-            <button type="button" data-answer="wrong" class="demo-option-btn flex items-center gap-3 rounded-xl border border-gold/30 bg-midnight/90 px-4 py-3.5 text-left text-sm font-semibold text-white transition hover:border-gold hover:bg-royal sm:text-base">
-              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-gold/40 bg-royal text-xs font-bold text-gold">C</span>
-              <span>12 Olives</span>
-            </button>
-
-            <button type="button" data-answer="wrong" class="demo-option-btn flex items-center gap-3 rounded-xl border border-gold/30 bg-midnight/90 px-4 py-3.5 text-left text-sm font-semibold text-white transition hover:border-gold hover:bg-royal sm:text-base">
-              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-gold/40 bg-royal text-xs font-bold text-gold">D</span>
-              <span>12 Figs</span>
-            </button>
-          </div>
-
-          <!-- Interactive Result Feedback Banner -->
-          <div id="demo-feedback" class="mt-6 hidden rounded-2xl border p-4 text-sm sm:p-5 sm:text-base">
-            <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-              <div>
-                <p id="demo-feedback-title" class="font-bold"></p>
-                <p id="demo-feedback-text" class="mt-1 text-xs text-silver sm:text-sm"></p>
-              </div>
-              <button id="demo-reset-btn" type="button" class="shrink-0 self-start rounded-xl border border-gold/40 bg-midnight px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-gold transition hover:border-gold hover:bg-royal sm:self-center">
-                Try Again ↻
-              </button>
-            </div>
+          <div class="mt-8 flex justify-center">
+            <a href="demo.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 rounded-2xl border-2 border-gold bg-midnight/90 px-8 py-4 text-base font-extrabold uppercase tracking-wider text-goldLight shadow-[0_0_25px_rgba(216,180,90,0.3)] transition hover:-translate-y-0.5 hover:bg-gold hover:text-midnight hover:shadow-goldLg sm:text-lg">
+              <span>🎮 Launch Free Live Demo →</span>
+            </a>
           </div>
         </div>
       </div>
@@ -677,7 +679,7 @@
           </article>
         </div>
 
-        <!-- Mid-page CTA with Payment Clarity (Improvement 5) -->
+        <!-- Mid-page CTA with Payment Clarity -->
         <div class="mt-12 flex flex-col items-center text-center">
           <a href="https://www.paypal.com/ncp/payment/FHVFKXC784F8S" target="_blank" rel="noopener noreferrer" data-paypal-link class="gold-cta-btn inline-flex items-center justify-center gap-2.5 rounded-2xl px-8 py-4 text-sm font-extrabold uppercase tracking-wider shadow-gold sm:text-base">
             <span>GET ALL 12 GAMES &amp; 373 PROMPTS — $4.99</span>
@@ -691,7 +693,126 @@
     </section>
 
     <!-- ======================================================================
-         IMPROVEMENT 7: UPGRADED WALKTHROUGH SECTION (VIDEO + 3-CARD PREVIEW GRID)
+         4. HONEST COMPARISON TABLE (OUR INTERACTIVE BUNDLE VS. PRINTABLE PDFs)
+         ====================================================================== -->
+    <section id="comparison" class="border-t border-gold/20 bg-royal/25 py-16 sm:py-24">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="inline-block rounded-full border border-gold/35 bg-midnight px-4 py-1 text-xs font-bold uppercase tracking-widest text-gold">
+            Side-by-Side Comparison
+          </span>
+          <h2 class="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
+            OUR INTERACTIVE BUNDLE VS. <span class="gold-gradient-text">PRINTABLE PDFs</span>
+          </h2>
+          <p class="mt-4 text-base text-silver sm:text-lg">
+            See why hosts are skipping last-minute printer ink and paper sheets for an all-in-one interactive experience.
+          </p>
+        </div>
+
+        <!-- Responsive Comparison Table -->
+        <div class="mt-10 overflow-hidden rounded-3xl border border-gold/40 bg-midnight/95 shadow-card">
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[600px] border-collapse text-left">
+              <thead>
+                <tr class="border-b border-gold/30 bg-royal/90">
+                  <th scope="col" class="w-1/4 px-5 py-4 font-display text-xs font-bold uppercase tracking-wider text-silver sm:px-6 sm:text-sm">
+                    Feature
+                  </th>
+                  <th scope="col" class="w-[40%] border-x border-gold/30 bg-gold/15 px-5 py-4 font-display text-xs font-extrabold uppercase tracking-wider text-goldLight sm:px-6 sm:text-sm">
+                    ✨ This Interactive Digital Bundle ($4.99)
+                  </th>
+                  <th scope="col" class="w-[35%] px-5 py-4 font-display text-xs font-bold uppercase tracking-wider text-silver/80 sm:px-6 sm:text-sm">
+                    Traditional Printable Party Games (PDFs)
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gold/15 text-sm sm:text-base">
+                <!-- Row 1: Setup & Prep -->
+                <tr>
+                  <th scope="row" class="px-5 py-4 font-bold text-white sm:px-6">
+                    Setup &amp; Prep
+                  </th>
+                  <td class="border-x border-gold/25 bg-gold/[0.04] px-5 py-4 font-medium text-white sm:px-6">
+                    <span class="mr-1.5 text-gold" aria-hidden="true">✓</span> Instant open on any screen (0 mins)
+                  </td>
+                  <td class="px-5 py-4 text-silver/85 sm:px-6">
+                    <span class="mr-1.5 text-rose-400" aria-hidden="true">✕</span> Printing, cutting, and ink costs
+                  </td>
+                </tr>
+
+                <!-- Row 2: Scorekeeping -->
+                <tr>
+                  <th scope="row" class="px-5 py-4 font-bold text-white sm:px-6">
+                    Scorekeeping
+                  </th>
+                  <td class="border-x border-gold/25 bg-gold/[0.04] px-5 py-4 font-medium text-white sm:px-6">
+                    <span class="mr-1.5 text-gold" aria-hidden="true">✓</span> Automatic built-in team scoreboard
+                  </td>
+                  <td class="px-5 py-4 text-silver/85 sm:px-6">
+                    <span class="mr-1.5 text-rose-400" aria-hidden="true">✕</span> Manual pen and paper
+                  </td>
+                </tr>
+
+                <!-- Row 3: Atmosphere -->
+                <tr>
+                  <th scope="row" class="px-5 py-4 font-bold text-white sm:px-6">
+                    Atmosphere
+                  </th>
+                  <td class="border-x border-gold/25 bg-gold/[0.04] px-5 py-4 font-medium text-white sm:px-6">
+                    <span class="mr-1.5 text-gold" aria-hidden="true">✓</span> Built-in sound effects, category wheel &amp; countdown
+                  </td>
+                  <td class="px-5 py-4 text-silver/85 sm:px-6">
+                    <span class="mr-1.5 text-rose-400" aria-hidden="true">✕</span> Silent paper sheets
+                  </td>
+                </tr>
+
+                <!-- Row 4: Replayability -->
+                <tr>
+                  <th scope="row" class="px-5 py-4 font-bold text-white sm:px-6">
+                    Replayability
+                  </th>
+                  <td class="border-x border-gold/25 bg-gold/[0.04] px-5 py-4 font-medium text-white sm:px-6">
+                    <span class="mr-1.5 text-gold" aria-hidden="true">✓</span> Smart no-repeat question tracking
+                  </td>
+                  <td class="px-5 py-4 text-silver/85 sm:px-6">
+                    <span class="mr-1.5 text-rose-400" aria-hidden="true">✕</span> One-time paper use
+                  </td>
+                </tr>
+
+                <!-- Row 5: Device Compatibility -->
+                <tr>
+                  <th scope="row" class="px-5 py-4 font-bold text-white sm:px-6">
+                    Device Compatibility
+                  </th>
+                  <td class="border-x border-gold/25 bg-gold/[0.04] px-5 py-4 font-medium text-white sm:px-6">
+                    <span class="mr-1.5 text-gold" aria-hidden="true">✓</span> Works offline on Phone, Tablet, Laptop &amp; TV
+                  </td>
+                  <td class="px-5 py-4 text-silver/85 sm:px-6">
+                    <span class="mr-1.5 text-rose-400" aria-hidden="true">✕</span> Requires a printer
+                  </td>
+                </tr>
+
+                <!-- Row 6: Price -->
+                <tr>
+                  <th scope="row" class="px-5 py-4 font-bold text-white sm:px-6">
+                    Price
+                  </th>
+                  <td class="border-x border-gold/25 bg-gold/[0.08] px-5 py-4 font-bold text-goldLight sm:px-6">
+                    <span class="mr-1.5 text-gold" aria-hidden="true">✓</span> $4.99 for 12 complete games
+                  </td>
+                  <td class="px-5 py-4 text-silver/85 sm:px-6">
+                    $5–$12 for single-use PDFs
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         WALKTHROUGH SECTION (VIDEO + 3-CARD PREVIEW GRID)
          ====================================================================== -->
     <section id="video-walkthrough" class="border-y border-gold/15 bg-royal/30 py-16 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -707,7 +828,7 @@
           </p>
         </div>
 
-        <!-- 3-Card Visual Feature Preview Grid (Mobile-Friendly Quick Scan) -->
+        <!-- 3-Card Visual Feature Preview Grid -->
         <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
           <!-- Preview Card 1: Spin Wheel -->
           <div class="rounded-2xl border border-gold/30 bg-midnight/95 p-6 shadow-md">
@@ -766,7 +887,7 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 6 — HOW IT WORKS (3-STEP VISUAL GUIDE)
+         HOW IT WORKS (3-STEP VISUAL GUIDE)
          ====================================================================== -->
     <section id="how-it-works" class="py-16 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -823,7 +944,7 @@
     </section>
 
     <!-- ======================================================================
-         IMPROVEMENT 8: HONEST SELLER COMMITMENT & DIRECT CREATOR SUPPORT SECTION
+         HONEST SELLER COMMITMENT & DIRECT CREATOR SUPPORT SECTION
          ====================================================================== -->
     <section class="border-y border-gold/15 bg-royal/30 py-14 sm:py-20">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
@@ -856,7 +977,7 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 8 — FREQUENTLY ASKED QUESTIONS (IMPROVEMENTS 4 & 9)
+         FREQUENTLY ASKED QUESTIONS (FAQ ACCORDION)
          ====================================================================== -->
     <section id="faq" class="py-16 sm:py-24">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
@@ -870,7 +991,7 @@
         </div>
 
         <div class="mt-12 space-y-4" id="faq-accordion">
-          <!-- FAQ 1: Key Payment FAQ (Improvement 9) -->
+          <!-- FAQ 1 -->
           <div class="faq-item active rounded-2xl border border-gold/35 bg-midnight/95 transition">
             <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-bold text-white sm:text-lg" aria-expanded="true">
               <span>1. Can I pay with a credit or debit card without a PayPal account?</span>
@@ -883,7 +1004,7 @@
             </div>
           </div>
 
-          <!-- FAQ 2: Technical HTML File Detail kept cleanly in FAQ (Improvement 4) -->
+          <!-- FAQ 2 -->
           <div class="faq-item rounded-2xl border border-gold/30 bg-midnight/95 transition">
             <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-bold text-white sm:text-lg" aria-expanded="false">
               <span>2. How is the product delivered and what file format is it?</span>
@@ -931,7 +1052,7 @@
               </svg>
             </button>
             <div class="faq-answer px-6 pb-0 text-sm leading-relaxed text-silver sm:text-base">
-              You get 12 interactive party games packed with 373 questions, prompts, puzzles, and challenges for a single one-time payment of $4.99.
+              You get 12 interactive party games packed with 373 questions, prompts, puzzles, and challenges for a single one-time payment of $4.99 (Introductory Launch Price: $4.99 — One-Time Payment • Instant Digital Download).
             </div>
           </div>
 
@@ -965,7 +1086,7 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 9 — FINAL CALL TO ACTION (IMPROVEMENTS 3 & 5)
+         FINAL CALL TO ACTION (WITH INTRODUCTORY OFFER & VALUE BREAKDOWN)
          ====================================================================== -->
     <section class="relative overflow-hidden border-t border-gold/20 py-16 sm:py-24">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
@@ -985,15 +1106,29 @@
           </p>
 
           <!-- Transparent Pricing Box Above Final PayPal Checkout Button -->
-          <div class="mx-auto mt-7 max-w-md rounded-2xl border border-gold/35 bg-midnight/90 p-5">
-            <div class="font-display text-2xl font-extrabold text-white sm:text-3xl">
-              <span class="gold-gradient-text">$4.99</span> — One-Time Payment
+          <div class="mx-auto mt-7 max-w-xl rounded-2xl border border-gold/35 bg-midnight/90 p-5 sm:p-6">
+            <span class="inline-block rounded-full border border-gold/35 bg-gold/10 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-goldLight">
+              Current Introductory Launch Price
+            </span>
+            <div class="mt-2 font-display text-2xl font-extrabold text-white sm:text-3xl">
+              <span class="gold-gradient-text">$4.99</span> <span class="text-base font-bold text-silver">(One-Time Payment)</span>
             </div>
-            <ul class="mt-3 space-y-1.5 text-xs font-medium text-silver sm:text-sm">
-              <li>• 12 Interactive Games (373 Questions &amp; Prompts)</li>
-              <li>• Instant Digital Download</li>
-              <li>• Play Offline Anytime (No Subscriptions)</li>
-            </ul>
+
+            <div class="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div class="rounded-xl border border-gold/25 bg-royal/70 px-3 py-2 text-xs font-semibold text-white">
+                🎯 Just <strong class="text-gold">$0.42 per game</strong> (12 Full Party Games)
+              </div>
+              <div class="rounded-xl border border-gold/25 bg-royal/70 px-3 py-2 text-xs font-semibold text-white">
+                💡 Only <strong class="text-gold">$0.013 per activity</strong> (373 Questions &amp; Challenges)
+              </div>
+            </div>
+
+            <p class="mt-2.5 text-xs font-semibold text-goldLight">
+              ♾️ One-Time Payment • Instant Offline Download • No Subscriptions
+            </p>
+            <p class="mt-2.5 border-t border-gold/20 pt-2.5 text-xs text-silver">
+              <strong class="text-goldLight">Introductory Launch Price: $4.99</strong> — One-Time Payment • Instant Digital Download
+            </p>
           </div>
 
           <!-- Large Gold Final CTA Button -->
@@ -1005,7 +1140,7 @@
               </svg>
             </a>
 
-            <!-- Payment Clarity Badges (Improvement 5) -->
+            <!-- Payment Clarity Badges -->
             <div class="mt-4 flex flex-col items-center gap-2 text-xs text-silver">
               <div class="flex flex-wrap items-center justify-center gap-2">
                 <span class="inline-flex items-center gap-1 rounded border border-white/15 bg-white/5 px-2 py-1 font-bold text-white">
@@ -1073,7 +1208,7 @@
   </div>
 
   <!-- ========================================================================
-       IMPROVEMENT 10: STICKY MOBILE BOTTOM CTA BAR (MAX-WIDTH: 768PX)
+       STICKY MOBILE BOTTOM CTA BAR (MAX-WIDTH: 768PX)
        ======================================================================== -->
   <div id="mobile-sticky-cta" class="fixed inset-x-0 bottom-0 z-50 border-t border-gold/40 bg-midnight/95 px-4 py-3 backdrop-blur-md md:hidden">
     <div class="mx-auto flex max-w-lg items-center justify-between gap-3">
@@ -1106,10 +1241,45 @@
   </div>
 
   <!-- ========================================================================
-       VANILLA JAVASCRIPT: DEMO WIDGET, NAVIGATION, FAQ, LINKS & FIREWORKS
+       VANILLA JAVASCRIPT: NYE COUNTDOWN, DEMO WIDGET, NAVIGATION, FAQ & FIREWORKS
        ======================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // 0. Real-Time New Year's Eve 2027 Countdown Timer (Dec 31, 2026 at 11:59:59 PM Local Time)
+      const cdDaysEl = document.getElementById('cd-days');
+      const cdHoursEl = document.getElementById('cd-hours');
+      const cdMinutesEl = document.getElementById('cd-minutes');
+      const cdSecondsEl = document.getElementById('cd-seconds');
+      const targetNyeDate = new Date(2026, 11, 31, 23, 59, 59, 999);
+
+      function updateNyeCountdown() {
+        if (!cdDaysEl || !cdHoursEl || !cdMinutesEl || !cdSecondsEl) return;
+        const now = new Date();
+        const diff = targetNyeDate.getTime() - now.getTime();
+
+        if (diff <= 0) {
+          cdDaysEl.textContent = '00';
+          cdHoursEl.textContent = '00';
+          cdMinutesEl.textContent = '00';
+          cdSecondsEl.textContent = '00';
+          return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        cdDaysEl.textContent = String(days).padStart(2, '0');
+        cdHoursEl.textContent = String(hours).padStart(2, '0');
+        cdMinutesEl.textContent = String(minutes).padStart(2, '0');
+        cdSecondsEl.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateNyeCountdown();
+      setInterval(updateNyeCountdown, 1000);
+
       // 1. Mobile Menu Toggle
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
@@ -1129,62 +1299,7 @@
         });
       }
 
-      // 2. Interactive "Try 1 Real Sample Question" Mini-Demo
-      const demoOptionBtns = document.querySelectorAll('.demo-option-btn');
-      const demoFeedback = document.getElementById('demo-feedback');
-      const demoFeedbackTitle = document.getElementById('demo-feedback-title');
-      const demoFeedbackText = document.getElementById('demo-feedback-text');
-      const demoResetBtn = document.getElementById('demo-reset-btn');
-
-      demoOptionBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const isCorrect = btn.getAttribute('data-answer') === 'correct';
-
-          demoOptionBtns.forEach((b) => {
-            b.disabled = true;
-            b.classList.remove('border-gold', 'bg-royal');
-            if (b.getAttribute('data-answer') === 'correct') {
-              b.classList.add('border-emerald-400', 'bg-emerald-950/60', 'text-emerald-200');
-            } else if (b === btn && !isCorrect) {
-              b.classList.add('border-rose-400', 'bg-rose-950/60', 'text-rose-200');
-            } else {
-              b.classList.add('opacity-55');
-            }
-          });
-
-          demoFeedback.classList.remove('hidden', 'border-emerald-400/50', 'bg-emerald-950/40', 'border-amber-400/50', 'bg-amber-950/40');
-
-          if (isCorrect) {
-            demoFeedback.classList.add('border-emerald-400/50', 'bg-emerald-950/40');
-            demoFeedbackTitle.className = 'font-bold text-emerald-300';
-            demoFeedbackTitle.textContent = '🎉 Spot On! +100 Points!';
-            demoFeedbackText.textContent = 'In Spain, eating 12 green grapes—one on each stroke of midnight—is believed to bring 12 months of good luck! Imagine 372 more questions & prompts like this at your party.';
-            // Trigger celebratory firework burst
-            spawnSubtleFirework();
-            setTimeout(spawnSubtleFirework, 250);
-          } else {
-            demoFeedback.classList.add('border-amber-400/50', 'bg-amber-950/40');
-            demoFeedbackTitle.className = 'font-bold text-goldLight';
-            demoFeedbackTitle.textContent = '✨ Good Guess! The Answer is B: 12 Grapes';
-            demoFeedbackText.textContent = 'In Spain, eating 12 green grapes—one on each stroke of midnight—is believed to bring 12 months of good luck! Imagine 372 more questions & prompts like this at your party.';
-          }
-        });
-      });
-
-      if (demoResetBtn) {
-        demoResetBtn.addEventListener('click', () => {
-          demoOptionBtns.forEach((b) => {
-            b.disabled = false;
-            b.classList.remove(
-              'border-emerald-400', 'bg-emerald-950/60', 'text-emerald-200',
-              'border-rose-400', 'bg-rose-950/60', 'text-rose-200', 'opacity-55'
-            );
-          });
-          demoFeedback.classList.add('hidden');
-        });
-      }
-
-      // 3. FAQ Accordion Logic
+      // 2. FAQ Accordion Logic
       const faqItems = document.querySelectorAll('.faq-item');
       faqItems.forEach((item) => {
         const trigger = item.querySelector('.faq-trigger');
